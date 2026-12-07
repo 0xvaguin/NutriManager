@@ -1,0 +1,120 @@
+@import 'tailwindcss';
+
+/* =========================================================
+   DESIGN TOKENS — @nutri.sabrinasander
+   Estética clínica contemporânea: leve, acolhedora e legível.
+   ========================================================= */
+@theme {
+  --font-sans: var(--font-plus-jakarta), 'Plus Jakarta Sans', ui-sans-serif, system-ui,
+    -apple-system, 'Segoe UI', sans-serif;
+
+  /* Marca */
+  --color-nutri-primary: #2d6a4f;
+  --color-nutri-primary-hover: #1b4332;
+  --color-nutri-secondary: #52b788;
+  --color-nutri-surface: #edf6f0;
+
+  /* Superfícies */
+  --color-nutri-bg: #f8faf9;
+  --color-nutri-card: #ffffff;
+  --color-nutri-border: #e5ece8;
+
+  /* Texto */
+  --color-nutri-text: #112a1f;
+  --color-nutri-muted: #52665d;
+
+  /* Semânticas */
+  --color-nutri-success: #16a34a;
+  --color-nutri-alert: #d97706;
+  --color-nutri-error: #dc2626;
+  --color-nutri-ai: #0f766e;
+
+  /* Raios */
+  --radius-card: 1rem;
+  --radius-control: 0.75rem;
+
+  /* Sombras */
+  --shadow-card: 0 1px 2px rgba(17, 42, 31, 0.04), 0 8px 24px -12px rgba(17, 42, 31, 0.12);
+  --shadow-float: 0 24px 60px -24px rgba(17, 42, 31, 0.28);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-nutri-bg text-nutri-text antialiased;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-nutri-secondary) 35%, transparent);
+    color: var(--color-nutri-text);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-nutri-secondary);
+    outline-offset: 2px;
+  }
+
+  /* Números tabulares em tabelas nutricionais e KPIs. */
+  table,
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .nutri-card {
+    @apply rounded-card border border-nutri-border bg-nutri-card shadow-card;
+  }
+
+  .nutri-label {
+    @apply text-xs font-semibold tracking-wide text-nutri-muted uppercase;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-nutri-border) transparent;
+  }
+}
+
+/* =========================================================
+   IMPRESSÃO — rota /planos/[id]/imprimir
+   ========================================================= */
+@page {
+  size: A4;
+  margin: 14mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .no-print,
+  [data-print='hide'] {
+    display: none !important;
+  }
+
+  .print-break {
+    break-before: page;
+  }
+
+  .avoid-break {
+    break-inside: avoid;
+  }
+
+  a[href]::after {
+    content: '';
+  }
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "1",
+    "nome": "Arroz Branco",
+    "categoria": "Cereais e Derivados",
+    "energia_kcal": 130,
+    "proteina_g": 2.7,
+    "carboidrato_g": 28.0,
+    "gordura_g": 0.4,
+    "fibra_g": 0.4
+  },
+  {
+    "id": "2",
+    "nome": "Feijão Preto",
+    "categoria": "Leguminosas",
+    "energia_kcal": 127,
+    "proteina_g": 8.9,
+    "carboidrato_g": 20.8,
+    "gordura_g": 0.4,
+    "fibra_g": 6.9
+  },
+  {
+    "id": "3",
+    "nome": "Carne Bovina Magra",
+    "categoria": "Carnes e Ovos",
+    "energia_kcal": 250,
+    "proteina_g": 26.0,
+    "carboidrato_g": 0.0,
+    "gordura_g": 18.0,
+    "fibra_g": 0.0
+  },
+  {
+    "id": "4",
+    "nome": "Leite Desnatado",
+    "categoria": "Laticínios",
+    "energia_kcal": 60,
+    "proteina_g": 3.4,
+    "carboidrato_g": 5.0,
+    "gordura_g": 0.2,
+    "fibra_g": 0.0
+  },
+  {
+    "id": "5",
+    "nome": "Banana",
+    "categoria": "Frutas",
+    "energia_kcal": 89,
+    "proteina_g": 1.1,
+    "carboidrato_g": 22.8,
+    "gordura_g": 0.3,
+    "fibra_g": 2.6
+  },
+  {
+    "id": "6",
+    "nome": "Maçã",
+    "categoria": "Frutas",
+    "energia_kcal": 52,
+    "proteina_g": 0.3,
+    "carboidrato_g": 13.8,
+    "gordura_g": 0.2,
+    "fibra_g": 2.4
+  }
+]

@@ -1,0 +1,25 @@
+/**
+ * Leitura centralizada e lazy das variáveis públicas do Supabase.
+ *
+ * Retorna `null` quando o ambiente ainda não foi configurado (ex.: build sem
+ * `.env.local`), permitindo que a aplicação compile e degrade com segurança.
+ */
+export interface SupabasePublicEnv {
+  url: string
+  anonKey: string
+}
+
+export function getSupabasePublicEnv(): SupabasePublicEnv | null {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+
+  if (!url || !anonKey) {
+    return null
+  }
+
+  return { url, anonKey }
+}
+
+export function getSupabaseServiceRoleKey(): string | null {
+  return process.env.SUPABASE_SERVICE_ROLE_KEY || null
+}

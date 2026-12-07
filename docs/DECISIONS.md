@@ -1,0 +1,47 @@
+# DECISIONS.md — Decisões técnicas
+
+## D01 — Projeto na raiz do repositório
+O app Next.js fica em `./` (sem subpastas de scaffold) para que
+`npx tsc --noEmit` e `npm run build` rodem diretamente na raiz, conforme
+`AGENTS.md`. Não havia pastas temporárias a remover na execução da T01.
+
+## D02 — Clientes Supabase lazy e resilientes
+`src/lib/supabase/config.ts` centraliza a leitura das variáveis e retorna `null`
+quando o ambiente não está configurado. `client.ts` e `server.ts` só instanciam
+o Supabase sob demanda, e o middleware apenas segue a navegação sem env. Isso
+mantém `npm run build` funcional sem `.env.local` e evita chaves hardcoded.
+
+## D03 — Middleware na raiz de `src/`
+O middleware foi movido de `src/app/middleware.ts` para `src/middleware.ts`.
+No App Router, o arquivo dentro de `app/` não é reconhecido como middleware.
+A proteção de rotas e a renovação de sessão ficam em
+`src/lib/supabase/middleware.ts` (`updateSession`), com redirect para
+`/login?redirectTo=...`.
+
+## D04 — Next 16 + TypeScript 6
+O `tsconfig.json` usa `moduleResolution: "bundler"`, `jsx: "react-jsx"` e alias
+`@/*`. Opções depreciadas na TS 6 (`target: ES5`, `moduleResolution: node`,
+`baseUrl`) e a opção inexistente `noImplicitCoercion` foram removidas para que
+`tsc --noEmit` rode com 0 erros.
+
+## D05 — Tailwind CSS v4
+Não há `tailwind.config.ts`: os tokens vivem em `@theme` dentro de
+`src/app/globals.css` e o PostCSS usa `@tailwindcss/postcss` via
+`postcss.config.mjs`. Cores são expostas como utilitários
+(`bg-nutri-primary`, `text-nutri-muted`, etc.).
+
+## D06 — Tipagem do banco espelhando o Supabase
+`src/types/database.ts` segue o formato `Database['public']['Tables']` com
+`Row`/`Insert`/`Update` (objetos via `type`, não `interface`, para satisfazer o
+constraint `Record<string, unknown>` do `@supabase/ssr`). Colunas anuláveis são
+tipadas como `| null` e os enums do schema viram unions literais.
+
+## D07 — Fontes
+Plus Jakarta Sans é carregada via `next/font/google` no `RootLayout`, com
+variável CSS `--font-plus-jakarta` integrada ao token `--font-sans` do
+Tailwind. O build foi validado com a fonte disponível.
+
+## D08 — UI base antes dos módulos
+T01 entrega apenas os primitivos (`Button`, `Input`, `Label`, `Card`, `Badge`),
+o shell autenticado e o dashboard inicial. As telas de pacientes, planos,
+calculadora e configurações entram nas tarefas T03–T07.
