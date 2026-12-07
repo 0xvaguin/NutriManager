@@ -1,5 +1,75 @@
 # HANDOFF.md — Resumo de Implementação
 
+## T02 | BUILDER | Schema SQL e seed inicial
+
+- **Status:** `[x] CONCLUIDO`
+- **Data:** 07/12/2026
+
+- **Resumo:**
+  - `supabase/schema.sql` reescrito por completo e de forma idempotente
+    (pode ser executado novamente sem erros) com:
+    - extensão `pgcrypto` e função `public.set_updated_at()`;
+    - tabelas `perfil_nutricionista`, `pacientes`, `avaliacoes`,
+      `planos_alimentares`, `refeicoes` e `refeicao_itens`, com todos os
+      `CHECK`, defaults e FKs definidos em `docs/PLAN.md` §5.2;
+    - 6 índices de performance (`pacientes` por nutricionista/status e nome,
+      `avaliacoes` por paciente/data, `planos` por paciente/status,
+      `refeicoes` e `refeicao_itens` por ordem);
+    - 3 triggers `updated_at` (perfil, pacientes e planos);
+    - RLS habilitado nas 6 tabelas e 6 políticas `FOR ALL` com posse em
+      cascata (perfil → pacientes → avaliações/planos → refeições → itens).
+    - `DROP POLICY IF EXISTS` antes de cada `CREATE POLICY` para permitir
+      reexecução segura do script.
+  - `supabase/seed.sql` reescrito com dados de demonstração completos e
+    idempotentes (`ON CONFLICT DO NOTHING`):
+    - usuário de Auth local da Dra. Sabrina
+      (`sabrina.sander@nutri.local` / senha `Nutri@2026`, hash bcrypt via
+      `pgcrypto`) + registro em `auth.identities`; perfil com nome, Instagram
+      `@nutri.sabrinasander`, CRN, especialidade, WhatsApp e e-mail;
+    - 2 pacientes demo: **João Silva** (emagrecimento, moderado, restrição a
+      lactose, alergia a camarão) e **Maria Oliveira** (reeducação alimentar,
+      leve, restrição a glúten, alergia a castanha-de-caju);
+    - 4 avaliações antropométricas (2 por paciente, histórico + atual), com
+      IMC, TMB Mifflin-St Jeor, GET, meta calórica, macros g/kg, fibras e água
+      calculados manualmente e conferidos;
+    - 2 planos alimentares ativos (um por paciente) com 5 refeições cada,
+      36 itens no total (19 + 17) com medidas caseiras, macros proporcionais
+      por 100 g e 3 substituições equivalentes em JSONB por item;
+    - totais dos planos conferidos contra a soma dos itens:
+      João `1936,0 kcal / P 141,5 g / C 206,8 g / G 61,1 g / Fibra 31,0 g`;
+      Maria `1332,6 kcal / P 95,8 g / C 141,9 g / G 43,7 g / Fibra 21,7 g`.
+  - Seed não cria as tabelas: deve ser executado **após** `schema.sql`
+    (ex.: `supabase db reset` ou SQL Editor do Supabase).
+
+- **Arquivos alterados:**
+  - `supabase/schema.sql`
+  - `supabase/seed.sql`
+  - `docs/TASKS.md` (T02 movida para `## REVISAO_QA` como `[~]`)
+  - `docs/HANDOFF.md` (este registro)
+
+- **Validação local (BUILDER):**
+  - Checagem estrutural dos SQLs: 6 tabelas, 6 índices, 3 triggers, 6 tabelas
+    com RLS e 6 políticas; parênteses/strings balanceados nos dois arquivos.
+  - IDs de seed únicos e somas de macros dos itens conferidas contra os totais
+    declarados nos planos (diferença zero).
+  - `node node_modules/typescript/bin/tsc --noEmit` → 0 erros.
+  - Observação: o diretório não é um repositório git no momento, então não foi
+    feito commit; `npm run build` fica a cargo do QA conforme `AGENTS.md`.
+
+- **Validação QA (07/12/2026):**
+  - Estrutura conferida: 6 tabelas, 6 índices, 3 triggers `updated_at`, RLS
+    habilitado nas 6 tabelas e 6 políticas; parênteses balanceados em ambos os
+    SQLs.
+  - Integridade do seed: UUIDs de PK únicos, FKs coerentes
+    (itens → refeições → planos → pacientes) e totais dos planos conferidos
+    contra a soma dos itens (João `1936,0/141,5/206,8/61,1/31,0`; Maria
+    `1332,6/95,8/141,9/43,7/21,7`).
+  - Cálculos das 4 avaliações reconferidos (IMC, Mifflin-St Jeor, GET, ajuste
+    por objetivo, macros g/kg, fibra e água) — todos batem com `docs/PLAN.md`.
+  - `npx tsc --noEmit` → 0 erros.
+  - `npm run build` → compilação, TypeScript e geração de páginas concluídos com
+    sucesso sem `.env.local`.
+
 ## T01 | BUILDER | Estruturar projeto Next.js
 
 - **Status:** `[~] REVISAO_QA`

@@ -45,3 +45,13 @@ Tailwind. O build foi validado com a fonte disponível.
 T01 entrega apenas os primitivos (`Button`, `Input`, `Label`, `Card`, `Badge`),
 o shell autenticado e o dashboard inicial. As telas de pacientes, planos,
 calculadora e configurações entram nas tarefas T03–T07.
+
+## D09 — Schema e seed SQL idempotentes
+`supabase/schema.sql` usa `CREATE TABLE/INDEX IF NOT EXISTS`, recria a função
+`set_updated_at()` com `CREATE OR REPLACE` e faz `DROP TRIGGER/POLICY IF EXISTS`
+antes de recriá-los, permitindo reexecução segura. `supabase/seed.sql` depende
+de `schema.sql` (não cria tabelas) e usa `ON CONFLICT DO NOTHING` para manter a
+reexecução idempotente. O usuário local de Auth da nutricionista é criado via
+bloco `DO` com hash bcrypt via `pgcrypto`, e a inserção em `auth.identities` é
+protegida por `EXCEPTION` para não abortar o seed em versões diferentes do
+Supabase.
