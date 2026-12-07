@@ -19,11 +19,28 @@ export function normalizeSearchTerm(value: string): string {
     .trim()
 }
 
+/**
+ * Converte um valor de data em `Date`.
+ *
+ * Strings `YYYY-MM-DD` são interpretadas como data local (evita o deslocamento
+ * de fuso que faria `1990-05-15` aparecer como 14/05 no Brasil).
+ */
+export function parseDateValue(value: string | Date): Date {
+  if (value instanceof Date) return value
+
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value.trim())
+  if (match) {
+    return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]))
+  }
+
+  return new Date(value)
+}
+
 /** Formata data em `DD/MM/AAAA` (pt-BR). */
 export function formatDate(value: string | Date | null | undefined): string {
   if (!value) return '—'
 
-  const date = value instanceof Date ? value : new Date(value)
+  const date = parseDateValue(value)
   if (Number.isNaN(date.getTime())) return '—'
 
   return new Intl.DateTimeFormat('pt-BR', {
@@ -37,7 +54,7 @@ export function formatDate(value: string | Date | null | undefined): string {
 export function formatDateTime(value: string | Date | null | undefined): string {
   if (!value) return '—'
 
-  const date = value instanceof Date ? value : new Date(value)
+  const date = parseDateValue(value)
   if (Number.isNaN(date.getTime())) return '—'
 
   const data = formatDate(date)
@@ -85,8 +102,8 @@ export function calculateAge(
 ): number {
   if (!birthDate) return 0
 
-  const birth = birthDate instanceof Date ? birthDate : new Date(birthDate)
-  const reference = referenceDate instanceof Date ? referenceDate : new Date(referenceDate)
+  const birth = parseDateValue(birthDate)
+  const reference = parseDateValue(referenceDate)
 
   if (Number.isNaN(birth.getTime()) || Number.isNaN(reference.getTime())) return 0
 

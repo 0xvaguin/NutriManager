@@ -75,3 +75,45 @@ Contratos adotados: `GET /api/taco` → `{ foods, total, source, categorias }`,
 Todas as rotas validam a entrada com Zod e retornam erros no formato
 `{ error, detalhes? }`.
 
+## D11 — Pacientes: camada de dados única e recálculo no servidor
+As consultas de pacientes, avaliações e planos vivem em
+`src/lib/pacientes/data.ts` e recebem um `SupabaseClient<Database>`, podendo ser
+reutilizadas por Server Components e Route Handlers sem duplicar queries. O RLS
+do schema é a fonte de autorização: a listagem já retorna apenas os pacientes da
+nutricionista autenticada, e a última avaliação de cada paciente é anexada em
+memória (uma única query `in (...)` para todos os ids), evitando N+1.
+
+As regras de criação/edição de pacientes e de avaliações ficam em
+`src/lib/pacientes/schemas.ts` (Zod) e são compartilhadas entre cliente e
+servidor. O formulário faz validação otimista, mas a API revalida e **recalcula
+toda a avaliação no servidor** com `calcularAvaliacaoPaciente`
+(`src/lib/pacientes/calculo.ts`), que reutiliza o motor de T03. O campo
+`avaliacoes.ajuste_calorico_kcal` guarda o ajuste efetivamente aplicado
+(`resultado.ajuste_aplicado_kcal`), coerente com o seed de T02; quando o usuário
+deixa o ajuste em branco, o ajuste padrão do objetivo é aplicado e o piso
+clínico continua valendo.
+
+Contratos adotados:
+- `GET /api/pacientes?q=&status=&limit=` → `{ pacientes, total }`, com
+  `ultima_avaliacao` em cada paciente;
+- `POST /api/pacientes` → 201 `{ paciente, avaliacao }` (avaliação inicial
+  opcional; se a avaliação falhar, o paciente recém-criado é removido);
+- `GET /api/pacientes/[id]` → `{ paciente, avaliacoes, planos }` (404 `{ error }`);
+- `PATCH /api/pacientes/[id]` → `{ paciente }`;
+- `DELETE /api/pacientes/[id]` → `{ success, id }`;
+- `GET /api/pacientes/[id]/avaliacoes` → `{ avaliacoes, total }`;
+- `POST /api/pacientes/[id]/avaliacoes` → 201 `{ avaliacao }`.
+
+`src/lib/supabase/api.ts` centraliza `requireApiUser()`: sem `.env.local`
+responde 503 e sem sessão responde 401, ambos `{ error }`. O Dashboard consulta
+KPIs reais (pacientes ativos, planos ativos, avaliações do mês e planos gerados
+por IA) e os 5 pacientes mais recentes. Todas as páginas usam
+`dynamic = 'force-dynamic'` e degradam para um aviso de ambiente não configurado
+quando o Supabase não está disponível, preservando o build sem segredos.
+
+O `id` das rotas `/api/pacientes/[id]` e `/api/pacientes/[id]/avaliacoes` é
+validado por `idUuidSchema` antes de chegar ao Postgres (400 `{ error,
+detalhes }` para identificadores malformados). O schema usa regex de UUID em vez
+de `z.string().uuid()` porque este último exige versão/variante RFC 4122 e
+rejeitaria ids que o Postgres aceita.
+

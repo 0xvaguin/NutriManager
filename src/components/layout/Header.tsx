@@ -47,6 +47,20 @@ function resolveTitle(pathname: string) {
   const exact = PAGE_TITLES.find((item) => item.match === pathname)
   if (exact) return exact
 
+  if (/^\/pacientes\/[^/]+\/editar\/?$/.test(pathname)) {
+    return {
+      title: 'Editar paciente',
+      subtitle: 'Dados cadastrais, objetivo, restrições e alergias.',
+    }
+  }
+
+  if (/^\/pacientes\/[^/]+\/?$/.test(pathname)) {
+    return {
+      title: 'Prontuário do paciente',
+      subtitle: 'Avaliações antropométricas, metas e planos alimentares.',
+    }
+  }
+
   const nested = [...PAGE_TITLES]
     .sort((a, b) => b.match.length - a.match.length)
     .find((item) => pathname.startsWith(`${item.match}/`))

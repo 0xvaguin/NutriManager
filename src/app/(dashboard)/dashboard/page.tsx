@@ -3,52 +3,31 @@ import Link from 'next/link'
 import {
   ArrowUpRight,
   Calculator,
-  ClipboardList,
   Plus,
   Sparkles,
-  Users,
   UtensilsCrossed,
 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { KpiCards } from '@/components/dashboard/KpiCards'
+import { RecentPatients } from '@/components/dashboard/RecentPatients'
+import { EnvNotice } from '@/components/layout/EnvNotice'
+import {
+  listarPacientes,
+  obterResumoDashboard,
+  type PacienteComUltimaAvaliacao,
+  type ResumoDashboard,
+} from '@/lib/pacientes/data'
+import { createClient } from '@/lib/supabase/server'
+
+export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: 'Visão geral',
 }
 
 const nutriHandle = process.env.NEXT_PUBLIC_NUTRI_HANDLE ?? '@nutri.sabrinasander'
-
-const KPIS = [
-  {
-    label: 'Pacientes ativos',
-    value: '0',
-    hint: 'Prontuários em acompanhamento',
-    icon: Users,
-    tone: 'bg-nutri-surface text-nutri-primary',
-  },
-  {
-    label: 'Planos ativos',
-    value: '0',
-    hint: 'Planos alimentares vigentes',
-    icon: UtensilsCrossed,
-    tone: 'bg-[#dcfce7] text-[#15803d]',
-  },
-  {
-    label: 'Avaliações no mês',
-    value: '0',
-    hint: 'Antropometrias registradas',
-    icon: ClipboardList,
-    tone: 'bg-[#fef3c7] text-[#b45309]',
-  },
-  {
-    label: 'Sugestões com IA',
-    value: '0',
-    hint: 'Cardápios gerados pela Groq',
-    icon: Sparkles,
-    tone: 'bg-[#ccfbf1] text-nutri-ai',
-  },
-]
 
 const ATALHOS = [
   {
@@ -71,7 +50,35 @@ const ATALHOS = [
   },
 ]
 
-export default function DashboardPage() {
+const RESUMO_VAZIO: ResumoDashboard = {
+  pacientesAtivos: 0,
+  planosAtivos: 0,
+  avaliacoesMes: 0,
+  planosComIa: 0,
+}
+
+export default async function DashboardPage() {
+  const supabase = await createClient()
+
+  let resumo = RESUMO_VAZIO
+  let recentes: PacienteComUltimaAvaliacao[] = []
+  let erro: string | null = null
+
+  if (supabase) {
+    try {
+      const [resumoData, recentesData] = await Promise.all([
+        obterResumoDashboard(supabase),
+        listarPacientes(supabase, { limite: 5 }),
+      ])
+      resumo = resumoData
+      recentes = recentesData
+    } catch (error) {
+      console.error('[dashboard]', error)
+      erro =
+        'Não foi possível carregar os indicadores do consultório agora. Tente novamente em instantes.'
+    }
+  }
+
   return (
     <div className="space-y-6">
       {/* Boas-vindas */}
@@ -110,67 +117,22 @@ export default function DashboardPage() {
         </div>
       </section>
 
+      {!supabase && <EnvNotice />}
+
+      {erro && (
+        <div
+          role="alert"
+          className="rounded-card border border-nutri-error/25 bg-nutri-error/8 px-4 py-3 text-sm text-nutri-error"
+        >
+          {erro}
+        </div>
+      )}
+
       {/* KPIs */}
-      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {KPIS.map((kpi) => (
-          <Card key={kpi.label}>
-            <CardContent className="flex items-start justify-between gap-3 p-5">
-              <div className="min-w-0">
-                <p className="nutri-label">{kpi.label}</p>
-                <p className="mt-2 text-3xl font-extrabold tracking-tight tabular-nums text-nutri-text">
-                  {kpi.value}
-                </p>
-                <p className="mt-1 truncate text-xs text-nutri-muted">{kpi.hint}</p>
-              </div>
-              <span
-                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${kpi.tone}`}
-              >
-                <kpi.icon className="h-5 w-5" aria-hidden />
-              </span>
-            </CardContent>
-          </Card>
-        ))}
-      </section>
+      <KpiCards resumo={resumo} />
 
       <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
-        {/* Pacientes recentes */}
-        <Card>
-          <CardHeader className="flex-row items-center justify-between gap-3">
-            <div>
-              <CardTitle>Atendimentos recentes</CardTitle>
-              <p className="mt-1 text-sm text-nutri-muted">
-                Seus últimos pacientes aparecerão aqui.
-              </p>
-            </div>
-            <Link
-              href="/pacientes"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-nutri-primary hover:text-nutri-primary-hover"
-            >
-              Ver todos
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
-            </Link>
-          </CardHeader>
-          <CardContent>
-            <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-nutri-border bg-nutri-bg/60 px-6 py-12 text-center">
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-nutri-surface text-nutri-primary">
-                <Users className="h-6 w-6" aria-hidden />
-              </span>
-              <p className="mt-4 text-sm font-semibold text-nutri-text">
-                Nenhum paciente cadastrado ainda
-              </p>
-              <p className="mt-1 max-w-sm text-xs leading-relaxed text-nutri-muted">
-                Cadastre o primeiro paciente para acompanhar avaliações
-                antropométricas e evolução clínica.
-              </p>
-              <Link href="/pacientes/novo" className="mt-4">
-                <Button size="sm">
-                  <Plus className="h-4 w-4" aria-hidden />
-                  Cadastrar paciente
-                </Button>
-              </Link>
-            </div>
-          </CardContent>
-        </Card>
+        <RecentPatients pacientes={recentes} />
 
         {/* Atalhos */}
         <Card>

@@ -1,5 +1,150 @@
 # HANDOFF.md — Resumo de Implementação
 
+## T04 | BUILDER | Dashboard, CRUD de pacientes e avaliações antropométricas
+
+- **Status:** `[x] CONCLUIDO`
+- **Data:** 07/12/2026
+
+- **Resumo:**
+  - **Camada de dados compartilhada** em `src/lib/pacientes/data.ts`
+    (`SupabaseClient<Database>` como argumento, reutilizável em Server
+    Components e Route Handlers):
+    - `listarPacientes` com busca por nome/e-mail/telefone, filtro de status,
+      limite e **última avaliação por paciente** (uma query `in (...)` para
+      todos os ids, sem N+1);
+    - `obterPaciente`, `listarAvaliacoes`, `listarPlanosPaciente` e
+      `obterResumoDashboard` (pacientes ativos, planos ativos, avaliações do
+      mês e planos gerados por IA).
+  - **Schemas Zod compartilhados** em `src/lib/pacientes/schemas.ts`
+    (`criarPacienteSchema`, `atualizarPacienteSchema`, `avaliacaoInputSchema`,
+    `filtroPacientesSchema`), com datas `AAAA-MM-DD` validadas no calendário,
+    números opcionais tolerantes a vazio e listas de restrições/alergias.
+  - **Recálculo determinístico no servidor** em
+    `src/lib/pacientes/calculo.ts` (`calcularAvaliacaoPaciente`): reutiliza o
+    motor de T03 para IMC/classificação, TMB, GET, meta calórica, macros,
+    fibras e água; persiste o ajuste efetivamente aplicado em
+    `avaliacoes.ajuste_calorico_kcal` e mantém o piso clínico quando não há
+    ajuste manual.
+  - **APIs implementadas** (todas `force-dynamic`, Zod e erro `{ error }`):
+    - `GET /api/pacientes?q=&status=&limit=` → `{ pacientes, total }` com
+      `ultima_avaliacao`;
+    - `POST /api/pacientes` → 201 `{ paciente, avaliacao }` (avaliação inicial
+      opcional; rollback do paciente se a avaliação falhar);
+    - `GET /api/pacientes/[id]` → `{ paciente, avaliacoes, planos }` (404);
+    - `PATCH /api/pacientes/[id]` → `{ paciente }` (campos vazios limpam para
+      `null`);
+    - `DELETE /api/pacientes/[id]` → `{ success, id }` (cascata no banco);
+    - `GET /api/pacientes/[id]/avaliacoes` → `{ avaliacoes, total }`;
+    - `POST /api/pacientes/[id]/avaliacoes` → 201 `{ avaliacao }` recalculada.
+    - `src/lib/supabase/api.ts` centraliza `requireApiUser()`: 503 sem
+      `.env.local` e 401 sem sessão.
+  - **Dashboard `/dashboard`** com dados reais: KPIs (pacientes ativos, planos
+    ativos, avaliações no mês, planos com IA) em
+    `src/components/dashboard/KpiCards.tsx` e atendimentos recentes em
+    `src/components/dashboard/RecentPatients.tsx`, mantendo o banner de
+    boas-vindas e os atalhos rápidos.
+  - **CRUD de pacientes:**
+    - `/pacientes` com busca/filtro por status (form GET server-side),
+      contagem, badges de objetivo/status, restrições/alergias e última meta
+      calórica/IMC;
+    - `/pacientes/novo` com `PatientForm` (dados pessoais, objetivo, atividade,
+      status, restrições/alergias via `TagInput`, preferências e observações) +
+      **avaliação inicial opcional** com prévia ao vivo de IMC/TMB/GET/metas;
+    - `/pacientes/[id]` com cabeçalho do prontuário, resumo da última avaliação,
+      `AssessmentForm` (nova avaliação com prévia em tempo real),
+      `AssessmentHistory` (tabela completa + evolução de peso em SVG + variações
+      de peso/IMC/meta), dados clínicos, planos do paciente e exclusão com
+      confirmação;
+    - `/pacientes/[id]/editar` reutilizando `PatientForm` em modo edição.
+  - **Resiliência sem `.env.local`:** todas as páginas usam
+    `dynamic = 'force-dynamic'` e exibem `EnvNotice` quando o Supabase não está
+    configurado; o build continua verde sem segredos.
+  - **Utilidades:** `parseDateValue` em `src/lib/utils.ts` interpreta
+    `AAAA-MM-DD` como data local (evita 14/05 em vez de 15/05 no fuso do
+    Brasil); novos primitivos `Textarea`, `TagInput` e `EmptyState`.
+  - `Header` reconhece `/pacientes/[id]` e `/pacientes/[id]/editar` com títulos
+    contextuais.
+
+- **Arquivos criados:**
+  - `src/lib/pacientes/schemas.ts`
+  - `src/lib/pacientes/calculo.ts`
+  - `src/lib/pacientes/data.ts`
+  - `src/lib/supabase/api.ts`
+  - `src/app/api/pacientes/route.ts`
+  - `src/app/api/pacientes/[id]/route.ts`
+  - `src/app/api/pacientes/[id]/avaliacoes/route.ts`
+  - `src/app/(dashboard)/pacientes/page.tsx`
+  - `src/app/(dashboard)/pacientes/novo/page.tsx`
+  - `src/app/(dashboard)/pacientes/[id]/page.tsx`
+  - `src/app/(dashboard)/pacientes/[id]/editar/page.tsx`
+  - `src/components/dashboard/KpiCards.tsx`
+  - `src/components/dashboard/RecentPatients.tsx`
+  - `src/components/pacientes/PatientForm.tsx`
+  - `src/components/pacientes/AssessmentForm.tsx`
+  - `src/components/pacientes/AssessmentHistory.tsx`
+  - `src/components/pacientes/DeletePatientButton.tsx`
+  - `src/components/layout/EnvNotice.tsx`
+  - `src/components/ui/textarea.tsx`
+  - `src/components/ui/tag-input.tsx`
+  - `src/components/ui/empty-state.tsx`
+
+- **Arquivos alterados:**
+  - `src/app/(dashboard)/dashboard/page.tsx` (KPIs e recentes reais)
+  - `src/components/layout/Header.tsx` (títulos dinâmicos de prontuário/edição)
+  - `src/lib/utils.ts` (`parseDateValue`, datas locais)
+  - `docs/TASKS.md` (T04 movida para `## REVISAO_QA` como `[~]`)
+  - `docs/DECISIONS.md` (D11)
+  - `docs/HANDOFF.md` (este registro)
+
+- **Validação local (BUILDER):**
+  - `npx tsc --noEmit` → 0 erros.
+  - `npm run build` → compilação, TypeScript e geração de páginas concluídos
+    sem `.env.local`; rotas geradas: `/dashboard`, `/pacientes`,
+    `/pacientes/novo`, `/pacientes/[id]`, `/pacientes/[id]/editar` e
+    `/api/pacientes`, `/api/pacientes/[id]`, `/api/pacientes/[id]/avaliacoes`
+    (todas dinâmicas).
+  - Smoke test em `next start` sem `.env.local`:
+    - `GET /dashboard` → 200 com banner e aviso de Supabase não configurado;
+    - `GET /pacientes` → 200 com estado vazio e filtros;
+    - `GET /pacientes/novo` → 200 com formulário e prévia de avaliação;
+    - `GET /pacientes/<uuid>` e `GET /pacientes/<uuid>/editar` → 200 com
+      `EnvNotice` (sem consultar banco);
+    - `GET /api/pacientes` → 503 `{ error }` (ambiente não configurado).
+  - Cálculo conferido contra o seed de T02: João Silva (92,4 kg / 178 cm /
+    36 anos / masculino / emagrecimento / moderado / ajuste -500) → IMC 29,2
+    Sobrepeso, TMB 1.862, GET 2.886, meta 2.386 kcal, macros 184,8 / 245,4 /
+    73,9 g, fibra 33 g, água 3.250 ml.
+  - Nenhuma credencial hardcoded; decisões registradas em `docs/DECISIONS.md`
+    (D11).
+
+- **Validação QA (07/12/2026):**
+  - `npx tsc --noEmit` → 0 erros em modo strict.
+  - `npm run build` → compilação, TypeScript e geração de páginas concluídos
+    sem `.env.local`; rotas geradas: `/dashboard`, `/pacientes`,
+    `/pacientes/novo`, `/pacientes/[id]`, `/pacientes/[id]/editar` e
+    `/api/pacientes`, `/api/pacientes/[id]`,
+    `/api/pacientes/[id]/avaliacoes` (todas dinâmicas).
+  - Smoke test em `next start` sem `.env.local`:
+    - `GET /dashboard` → 200;
+    - `GET /pacientes` → 200 com lista/filtros e estado vazio;
+    - `GET /pacientes/novo` → 200 com formulário e avaliação inicial;
+    - `GET /pacientes/<uuid>` e `GET /pacientes/<uuid>/editar` → 200 com
+      `EnvNotice` sem consultar o banco;
+    - `GET /api/pacientes` e `GET /api/pacientes/<uuid>/avaliacoes` → 503
+      `{ error }` (ambiente não configurado), sem vazar credenciais.
+  - Conferência funcional contra `docs/PLAN.md` §9: CRUD completo de pacientes,
+    avaliação inicial opcional, histórico com evolução de peso/IMC/metas,
+    prévia de metas calóricas em tempo real e KPIs do dashboard.
+  - Correções aplicadas pelo QA para conformidade com o PLAN §12.4:
+    - `idUuidSchema` em `src/lib/pacientes/schemas.ts` (regex que aceita
+      qualquer UUID do Postgres, sem exigir versão/variante RFC 4122) e
+      validação do `id` de rota em `/api/pacientes/[id]` e
+      `/api/pacientes/[id]/avaliacoes`, retornando 400 `{ error, detalhes }`
+      em vez de 500 do Postgres para identificadores malformados;
+    - mensagem do rollback de `POST /api/pacientes` corrigida para refletir
+      que o paciente não foi salvo quando a avaliação inicial falha.
+  - Nenhuma credencial hardcoded; sem alterações em versões do `package.json`.
+
 ## T03 | BUILDER | Motor de cálculo, Tabela TACO e calculadora clínica
 
 - **Status:** `[x] CONCLUIDO`
