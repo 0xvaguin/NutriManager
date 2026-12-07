@@ -55,3 +55,23 @@ reexecução idempotente. O usuário local de Auth da nutricionista é criado vi
 bloco `DO` com hash bcrypt via `pgcrypto`, e a inserção em `auth.identities` é
 protegida por `EXCEPTION` para não abortar o seed em versões diferentes do
 Supabase.
+
+## D10 — Motor de cálculo puro e camada TACO resiliente
+`src/lib/nutrition/calculations.ts` não depende de APIs do servidor e é
+importado tanto pelos Route Handlers quanto pelo componente client da
+calculadora; o cálculo ao vivo acontece no cliente, sem round-trip. O resultado
+detalhado expõe diagnóstico do método aplicado (`g_kg` vs. `percentual`,
+`fallback_percentual_aplicado`, `piso_calorico_aplicado`), e o piso clínico só
+incide quando não há `ajuste_calorico_kcal` explícito.
+
+A camada TACO busca o catálogo completo da API externa (sem depender do formato
+de query do provedor), aplica cache em memória de 1 hora, timeout de 3 s,
+mapeamento flexível de campos/nutrientes e fallback automático para os 118
+alimentos curados em `src/data/taco-fallback.json`. A busca, o filtro por
+categoria e o ranking (igual > prefixo > trecho > tokens) são feitos localmente.
+Contratos adotados: `GET /api/taco` → `{ foods, total, source, categorias }`,
+`GET /api/taco/[id]` → `{ food, source }` (404 `{ error }`) e
+`POST /api/calculos/nutricional` → `{ resultado }` (400 `{ error, detalhes }`).
+Todas as rotas validam a entrada com Zod e retornam erros no formato
+`{ error, detalhes? }`.
+
