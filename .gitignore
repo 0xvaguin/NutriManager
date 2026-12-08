@@ -6,9 +6,16 @@
 
 # Environment
 .env.local
+.env*.local
 .env.development.local
 .env.test.local
 .env.production.local
+
+# Vercel & temporary agent directories
+.vercel/
+.superpowers/
+.agents/
+graphify-out/
 
 # TypeScript
 /tsconfig.tsbuildinfo
@@ -42,3 +49,4 @@ pnpm-debug.log*
 # Logs
 logs/
 *.log
+scripts/orchestrator.log

@@ -71,6 +71,8 @@ function extrairCategorias(foods: TacoFood[]): string[] {
   )
 }
 
+
+
 /** Lista as categorias disponíveis no catálogo local. */
 export function listarCategoriasTaco(): string[] {
   return extrairCategorias(FALLBACK_FOODS)
