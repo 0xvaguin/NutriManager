@@ -18,7 +18,7 @@ import type {
   TacoFood,
 } from '@/types/nutrition'
 
-const DEFAULT_GROQ_MODEL = 'llama-3.3-70b-versatile'
+const DEFAULT_GROQ_MODEL = 'openai/gpt-oss-120b'
 
 /** Erro lançado quando `GROQ_API_KEY` não está configurada no ambiente. */
 export class GroqConfigError extends Error {
