@@ -1,0 +1,20 @@
+﻿{
+  "$schema": "https://opencode.ai/config.json",
+  "permission": "allow",
+  "provider": {
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama Local",
+      "options": {
+        "baseURL": "http://127.0.0.1:11434/v1",
+        "apiKey": "ollama"
+      },
+      "models": {
+        "qwen3.5:9b-16k": {
+          "name": "Qwen 3.5 9B (16K)",
+          "tools": true
+        }
+      }
+    }
+  }
+}

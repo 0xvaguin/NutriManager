@@ -429,3 +429,14 @@
   - Observação: Next 16.5 emite aviso de que a convenção `middleware` foi
     renomeada para `proxy`; mantido `src/middleware.ts` conforme `docs/PLAN.md`
     e a tarefa T01.
+## T05A / T05B / T06 / T07 — Planos Alimentares, Groq IA, PDF/WhatsApp e Perfil (`@nutri.sabrinasander`)
+
+- **T05A (`src/lib/planos/schemas.ts`, `src/lib/planos/data.ts`, `src/app/api/planos/route.ts`, `src/app/api/planos/[id]/route.ts`):**
+  - Schemas Zod validando UUIDs via `idUuidSchema`, `horario` `HH:MM` e macros `>= 0` decimais; persistência transacional de `planos_alimentares`, `refeicoes` e `refeicao_itens` com recálculo de `total_*` no servidor via `calcularTotaisItens`.
+- **T05B (`src/app/(dashboard)/planos/*`, `src/components/planos/*`):**
+  - Listagem filtrável `/planos`, criação `/planos/novo` (`?paciente=` preenchendo metas da última avaliação ou fallback calculado) e montador `/planos/[id]` com barra sticky de aderência (`MacroSummaryBar`), modal TACO ao vivo (`TacoFoodSearchModal`) e edição inline de refeições/gramas (`MealCard`).
+- **T06 (`src/lib/ai/groq.ts`, `src/app/api/ia/sugerir-plano/route.ts`, `src/app/api/ia/substituir-alimento/route.ts`, `AiSuggestDialog.tsx`):**
+  - Cliente Groq lazy (`llama-3.3-70b-versatile`, HTTP `503` sem `GROQ_API_KEY`), validação Zod, normalização de `HH:MM` e recálculo determinístico via Tabela TACO; integrado ao montador para geração de cardápio e 3 substituições equivalentes por alimento.
+- **T07 (`src/lib/pdf/export-plan-pdf.ts`, `src/app/planos/[id]/imprimir/page.tsx`, `src/app/api/perfil/route.ts`, `src/app/(dashboard)/configuracoes/page.tsx`):**
+  - Exportação PDF A4 (`jspdf` + `jspdf-autotable`) com cabeçalho `#2D6A4F`, toggle de ocultar calorias, página limpa A4 de impressão, compartilhamento WhatsApp (`wa.me` + fallback clipboard) e configurações do perfil profissional (`upsert` em `perfil_nutricionista`).
+- **Validação final:** `npx tsc --noEmit` (0 erros) e `npm run build` (todas as páginas e rotas compiladas sem `.env.local`).

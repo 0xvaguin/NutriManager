@@ -1,11 +1,23 @@
-﻿# AGENTS.md - Protocolo de Execução Autônoma
+﻿# AGENTS.md
+1. Windows PowerShell: NUNCA use && (use ; ou comandos separados). NUNCA altere package.json.
+2. Leia docs/PLAN.md apenas na secao da tarefa atual.
+3. BUILDER: Implemente a tarefa. Ao concluir, REMOVA a linha de ## PENDENTE, COLE em ## REVISAO_QA como [~] e resuma em 3 linhas no docs/HANDOFF.md.
+4. QA: Rode npx tsc --noEmit e npm run build. Se passar, MOVA a linha de ## REVISAO_QA para ## CONCLUIDO como [x] e rode git add . ; git commit -m "feat: task".
 
-1. **Ambiente Windows PowerShell 5.1:**
-   - NUNCA use `&&` para encadear comandos no terminal (use `;` ou comandos separados).
-   - NUNCA use ferramentas de Web Search / busca na internet.
-   - As dependências do `package.json` JÁ ESTÃO INSTALADAS. Não altere versões no `package.json` a menos que instale via `npm install <pacote>`.
-2. **Fonte Única:** Leia `docs/PLAN.md` e `docs/HANDOFF.md` antes de codar.
-3. **Escopo Estrito:** Execute APENAS a tarefa solicitada. Não pergunte nada ao usuário.
-4. **Regra de Fila (`docs/TASKS.md`):**
-   - **BUILDER:** Ao concluir uma tarefa, REMOVA a linha de `## PENDENTE` e COLE-A abaixo de `## REVISAO_QA` trocando `[ ]` por `[~]`.
-   - **QA:** Rode `npx tsc --noEmit` e depois `npm run build`. Se passar, REMOVA a linha de `## REVISAO_QA`, COLE-A abaixo de `## CONCLUIDO` trocando `[~]` por `[x]` e rode `git add .` e `git commit -m "feat: concluir tarefa"`. Se falhar, corrija o código até compilar.
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

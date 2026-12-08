@@ -117,3 +117,26 @@ detalhes }` para identificadores malformados). O schema usa regex de UUID em vez
 de `z.string().uuid()` porque este último exige versão/variante RFC 4122 e
 rejeitaria ids que o Postgres aceita.
 
+## D12 — Planos alimentares, Groq AI lazy e entrega ao paciente (T05A–T07)
+- **Persistência de planos (`src/lib/planos/data.ts`):** o `PATCH /api/planos/[id]`
+  atualiza os metadados do plano e, quando `refeicoes` é enviado, substitui
+  integralmente as refeições (e itens em lote) recalculando `total_*` no
+  servidor via `calcularTotaisItens`. Os schemas aceitam `>= 0` (decimal) para
+  macros e fibras, pois óleos/gorduras possuem `0 g` de proteína/carboidrato e
+  fibras são decimais.
+- **Groq AI resiliente (`src/lib/ai/groq.ts`):** `getGroqClient()` instancia
+  `Groq` sob demanda apenas na requisição, retornando HTTP `503` quando
+  `GROQ_API_KEY` não está configurada (sem quebrar `npm run build`). Toda
+  sugestão de plano passa por validação Zod, normalização de horário `HH:MM` e
+  recálculo determinístico dos nutrientes pela Tabela TACO.
+- **PDF, Impressão A4 e WhatsApp (`src/lib/pdf/export-plan-pdf.ts`):** uso de
+  `jspdf` + `autoTable(doc, ...)` no cliente com cabeçalho `#2D6A4F`, toggle
+  para ocultar calorias/macros (nutrição comportamental), rota dedicada
+  `/planos/[id]/imprimir` fora do shell `(dashboard)` e link `wa.me` com
+  fallback para cópia na área de transferência.
+- **Perfil profissional (`/api/perfil`, `/configuracoes`):** `GET /api/perfil`
+  retorna defaults de `@nutri.sabrinasander` caso o usuário ainda não tenha
+  registro em `perfil_nutricionista`, e `PATCH /api/perfil` realiza `upsert`
+  por `user_id`.
+
+

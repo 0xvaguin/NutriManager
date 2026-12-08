@@ -1,0 +1,58 @@
+import { NextResponse, type NextRequest } from 'next/server'
+import {
+  GroqConfigError,
+  sugerirPlanoComIa,
+  sugerirPlanoInputSchema,
+} from '@/lib/ai/groq'
+import { detalhesZod, requireApiUser } from '@/lib/supabase/api'
+
+export const dynamic = 'force-dynamic'
+
+/**
+ * POST /api/ia/sugerir-plano
+ *
+ * Gera sugestão de plano alimentar via Groq AI com recálculo determinístico
+ * pela Tabela TACO.
+ */
+export async function POST(request: NextRequest) {
+  const auth = await requireApiUser()
+  if (!auth.ok) return auth.response
+
+  let body: unknown
+  try {
+    body = await request.json()
+  } catch {
+    return NextResponse.json(
+      { error: 'Corpo da requisição inválido: envie um JSON válido.' },
+      { status: 400 },
+    )
+  }
+
+  const parsed = sugerirPlanoInputSchema.safeParse(body)
+  if (!parsed.success) {
+    return NextResponse.json(
+      {
+        error: 'Dados inválidos para gerar sugestão de plano alimentar.',
+        detalhes: detalhesZod(parsed.error),
+      },
+      { status: 400 },
+    )
+  }
+
+  try {
+    const resultado = await sugerirPlanoComIa(parsed.data)
+    return NextResponse.json(resultado)
+  } catch (error) {
+    if (error instanceof GroqConfigError) {
+      return NextResponse.json({ error: error.message }, { status: 503 })
+    }
+
+    console.error('[POST /api/ia/sugerir-plano]', error)
+    const message =
+      error instanceof Error && error.message
+        ? error.message
+        : 'Não foi possível gerar a sugestão de plano alimentar com a IA.'
+
+    return NextResponse.json({ error: message }, { status: 502 })
+  }
+}
