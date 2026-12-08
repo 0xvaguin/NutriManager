@@ -280,14 +280,14 @@ function MealItemRow({
             onClick={handleBuscarSubstituicoes}
             disabled={loadingAi}
             className="h-9 border-nutri-ai/30 px-2.5 text-xs text-nutri-ai hover:border-nutri-ai hover:bg-[#ccfbf1]/40 hover:text-nutri-ai"
-            title="Sugerir substituições equivalentes com IA"
+            title="Sugerir substituições equivalentes"
           >
             {loadingAi ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={1.75} aria-hidden />
             ) : (
               <Sparkles className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden />
             )}
-            Substituir IA
+            Substituir
           </Button>
 
           <Button
@@ -342,7 +342,7 @@ function MealItemRow({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="flex items-center gap-1.5 text-xs font-bold text-nutri-ai">
               <Sparkles className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden />
-              Substituições equivalentes sugeridas pela IA
+              Opções equivalentes de substituição
             </p>
             <div className="flex items-center gap-1.5">
               <Button

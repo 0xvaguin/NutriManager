@@ -142,16 +142,16 @@ export function AiSuggestDialog({
       open={open}
       onClose={onClose}
       disableClose={loading}
-      title="Gerar cardápio com IA"
-      description={`A IA sugere alimentos do catálogo TACO respeitando metas, restrições e alergias de ${paciente.nome}.`}
+      title="Sugerir cardápio"
+      description={`Monta uma sugestão com alimentos da Tabela TACO respeitando metas, restrições e alergias de ${paciente.nome}.`}
       badge={
         <Badge tone="ai">
           <Sparkles className="h-3 w-3" strokeWidth={1.75} aria-hidden />
-          Groq + TACO
+          Tabela TACO
         </Badge>
       }
       maxWidth="2xl"
-      closeLabel="Fechar assistente de IA"
+      closeLabel="Fechar sugestão de cardápio"
       footer={
         <>
           <p className="text-[11px] text-nutri-muted">
@@ -271,7 +271,7 @@ export function AiSuggestDialog({
                   className="rounded-lg border border-nutri-border bg-nutri-card px-3 py-2.5"
                 >
                   <p className="text-xs font-bold tabular-nums text-nutri-primary">
-                    {refeicao.horario} — {refeicao.nome}
+                    {refeicao.horario} - {refeicao.nome}
                   </p>
                   <ul className="mt-1 space-y-0.5 text-xs text-nutri-text">
                     {refeicao.itens.map((item, itemIdx) => (

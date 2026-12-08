@@ -15,7 +15,7 @@ const nutriHandle = process.env.NEXT_PUBLIC_NUTRI_HANDLE ?? '@nutri.sabrinasande
 
 export const metadata: Metadata = {
   title: {
-    default: `${nutriName} — Nutrição Clínica`,
+    default: `${nutriName} | Nutrição Clínica`,
     template: `%s | ${nutriName}`,
   },
   description: `Plataforma clínica de gestão nutricional de ${nutriName} (${nutriHandle}). Prontuário, avaliações antropométricas, planos alimentares e acompanhamento.`,
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     apple: '/logo-sabrina.svg',
   },
   openGraph: {
-    title: `${nutriName} — Nutrição Clínica`,
+    title: `${nutriName} | Nutrição Clínica`,
     description: `Gestão nutricional clínica ${nutriHandle}`,
     locale: 'pt_BR',
     type: 'website',

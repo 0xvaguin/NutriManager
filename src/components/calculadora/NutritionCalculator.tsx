@@ -290,7 +290,7 @@ export function NutritionCalculator() {
           <div>
             <CardTitle>Dados do paciente</CardTitle>
             <p className="mt-1 text-sm text-nutri-muted">
-              Ajuste os campos e veja o cálculo em tempo real.
+              Ajuste os campos abaixo para atualizar os resultados.
             </p>
           </div>
           <Button
@@ -527,8 +527,8 @@ export function NutritionCalculator() {
                 >
                   Soma atual: {formatNumber(somaPercentual)}%
                   {percentualValido
-                    ? ' — distribuição válida.'
-                    : ' — ajuste para totalizar 100%.'}
+                    ? ': distribuição válida.'
+                    : ': ajuste para totalizar 100%.'}
                 </p>
               </div>
             ) : null}

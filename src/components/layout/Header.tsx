@@ -29,7 +29,7 @@ const PAGE_TITLES: Array<{ match: string; title: string; subtitle: string }> = [
   {
     match: '/planos',
     title: 'Planos alimentares',
-    subtitle: 'Montagem com Tabela TACO, IA e exportação.',
+    subtitle: 'Cardápios com Tabela TACO, duplicação e entrega ao paciente.',
   },
   {
     match: '/calculadora',

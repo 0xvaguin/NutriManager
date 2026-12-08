@@ -12,6 +12,7 @@ import {
   X,
 } from 'lucide-react'
 import { EnvNotice } from '@/components/layout/EnvNotice'
+import { DuplicatePlanButton } from '@/components/planos/DuplicatePlanButton'
 import { Badge, type BadgeTone } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
@@ -144,7 +145,7 @@ export default async function PlanosPage({ searchParams }: PlanosPageProps) {
                   id="q"
                   name="q"
                   defaultValue={q}
-                  placeholder="Ex.: Plano alimentar — Maria"
+                  placeholder="Ex.: Plano alimentar de Maria"
                   className="pl-10"
                 />
               </div>
@@ -218,7 +219,7 @@ export default async function PlanosPage({ searchParams }: PlanosPageProps) {
                     {plano.gerado_por_ia && (
                       <Badge tone="ai">
                         <Sparkles className="h-3 w-3" strokeWidth={1.75} aria-hidden />
-                        IA
+                        Sugestão automática
                       </Badge>
                     )}
                   </div>
@@ -260,10 +261,18 @@ export default async function PlanosPage({ searchParams }: PlanosPageProps) {
                       Abrir montador
                     </Button>
                   </Link>
-                  <Link href={`/planos/${plano.id}/imprimir`}>
-                    <Button size="sm" variant="outline">
+                  <DuplicatePlanButton
+                    planoId={plano.id}
+                    planoTitulo={plano.titulo}
+                    pacienteId={plano.paciente_id}
+                    pacienteNome={plano.paciente_nome}
+                    label=""
+                    size="icon"
+                    className="h-9 w-9"
+                  />
+                  <Link href={`/planos/${plano.id}/imprimir`} title="Imprimir A4">
+                    <Button size="icon" variant="outline" className="h-9 w-9" aria-label={`Imprimir ${plano.titulo}`}>
                       <Printer className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden />
-                      Imprimir
                     </Button>
                   </Link>
                 </CardFooter>

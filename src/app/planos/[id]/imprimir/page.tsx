@@ -140,7 +140,7 @@ export default async function ImprimirPlanoPage({
                   Período
                 </p>
                 <p className="mt-0.5 text-sm font-semibold tabular-nums text-nutri-text">
-                  {plano.data_inicio ? formatDate(plano.data_inicio) : '—'}
+                  {plano.data_inicio ? formatDate(plano.data_inicio) : '-'}
                   {plano.data_fim ? ` até ${formatDate(plano.data_fim)}` : ''}
                 </p>
               </div>
@@ -270,7 +270,7 @@ export default async function ImprimirPlanoPage({
                                             : ''}
                                           )
                                           {sub.motivo_equivalencia
-                                            ? ` — ${sub.motivo_equivalencia}`
+                                            ? `, ${sub.motivo_equivalencia}`
                                             : ''}
                                         </p>
                                       ))}
@@ -281,7 +281,7 @@ export default async function ImprimirPlanoPage({
                                   {formatarGramas(item.quantidade_g)}
                                 </td>
                                 <td className="px-3 py-2.5 text-nutri-muted">
-                                  {item.medida_caseira || '—'}
+                                  {item.medida_caseira || '-'}
                                 </td>
                                 {!ocultarCalorias && (
                                   <td className="px-4 py-2.5 text-right whitespace-nowrap tabular-nums text-nutri-muted">

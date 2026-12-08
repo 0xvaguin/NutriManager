@@ -6,7 +6,7 @@ export function cn(...inputs: ClassValue[]): string {
   return twMerge(clsx(inputs))
 }
 
-/** Remove diacríticos (acentos) de um texto — usado na busca TACO. */
+/** Remove diacríticos (acentos) de um texto para busca TACO. */
 export function removeAccents(value: string): string {
   return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
 }
@@ -38,10 +38,10 @@ export function parseDateValue(value: string | Date): Date {
 
 /** Formata data em `DD/MM/AAAA` (pt-BR). */
 export function formatDate(value: string | Date | null | undefined): string {
-  if (!value) return '—'
+  if (!value) return '-'
 
   const date = parseDateValue(value)
-  if (Number.isNaN(date.getTime())) return '—'
+  if (Number.isNaN(date.getTime())) return '-'
 
   return new Intl.DateTimeFormat('pt-BR', {
     day: '2-digit',
@@ -52,10 +52,10 @@ export function formatDate(value: string | Date | null | undefined): string {
 
 /** Formata data e hora em `DD/MM/AAAA às HH:mm` (pt-BR). */
 export function formatDateTime(value: string | Date | null | undefined): string {
-  if (!value) return '—'
+  if (!value) return '-'
 
   const date = parseDateValue(value)
-  if (Number.isNaN(date.getTime())) return '—'
+  if (Number.isNaN(date.getTime())) return '-'
 
   const data = formatDate(date)
   const hora = new Intl.DateTimeFormat('pt-BR', {
@@ -68,7 +68,7 @@ export function formatDateTime(value: string | Date | null | undefined): string 
 
 /** Formata número com casas decimais e separador decimal pt-BR. */
 export function formatNumber(value: number | null | undefined, digits = 1): string {
-  if (value === null || value === undefined || Number.isNaN(value)) return '—'
+  if (value === null || value === undefined || Number.isNaN(value)) return '-'
 
   return new Intl.NumberFormat('pt-BR', {
     minimumFractionDigits: digits,
@@ -78,20 +78,20 @@ export function formatNumber(value: number | null | undefined, digits = 1): stri
 
 /** Formata valor inteiro com separador de milhar pt-BR. */
 export function formatInteger(value: number | null | undefined): string {
-  if (value === null || value === undefined || Number.isNaN(value)) return '—'
+  if (value === null || value === undefined || Number.isNaN(value)) return '-'
 
   return new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 }).format(value)
 }
 
 /** Formata percentual com uma casa decimal. */
 export function formatPercentage(value: number | null | undefined, digits = 1): string {
-  if (value === null || value === undefined || Number.isNaN(value)) return '—'
+  if (value === null || value === undefined || Number.isNaN(value)) return '-'
   return `${formatNumber(value, digits)}%`
 }
 
 /** Formata energia em kcal. */
 export function formatKcal(value: number | null | undefined): string {
-  if (value === null || value === undefined || Number.isNaN(value)) return '—'
+  if (value === null || value === undefined || Number.isNaN(value)) return '-'
   return `${formatInteger(value)} kcal`
 }
 

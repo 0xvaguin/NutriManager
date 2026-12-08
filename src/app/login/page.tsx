@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { AtSign, Leaf, ShieldCheck, Sparkles } from 'lucide-react'
+import { AtSign, ClipboardList, Leaf, ShieldCheck, UtensilsCrossed } from 'lucide-react'
 import { LoginForm } from './LoginForm'
 
 export const metadata: Metadata = {
@@ -13,19 +13,19 @@ const nutriCrn = process.env.NEXT_PUBLIC_NUTRI_CRN ?? 'CRN-X 00000'
 
 const DESTAQUES = [
   {
-    icon: ShieldCheck,
-    titulo: 'Prontuário seguro',
-    descricao: 'Dados clínicos protegidos com autenticação Supabase.',
+    icon: ClipboardList,
+    titulo: 'Prontuário clínico',
+    descricao: 'Histórico de medidas, restrições, alergias e evolução em cada consulta.',
   },
   {
-    icon: Sparkles,
-    titulo: 'Planos com IA',
-    descricao: 'Rascunhos de cardápio e substituições com recálculo TACO.',
+    icon: UtensilsCrossed,
+    titulo: 'Cardápios com Tabela TACO',
+    descricao: 'Porções e substituições calculadas automaticamente pela tabela oficial.',
   },
   {
     icon: Leaf,
-    titulo: 'Identidade clínica',
-    descricao: 'PDFs e resumos com a sua marca e @nutri.sabrinasander.',
+    titulo: 'Entrega ao paciente',
+    descricao: 'PDF organizado, impressão A4 limpa e resumo pronto para WhatsApp.',
   },
 ]
 
@@ -61,11 +61,11 @@ export default async function LoginPage({
           </p>
 
           <h1 className="mt-3 text-4xl leading-[1.12] font-bold tracking-[-0.02em] text-balance xl:text-[2.625rem]">
-            Cuidado clínico com a leveza que o seu consultório merece.
+            Atendimento clínico organizado do prontuário ao cardápio.
           </h1>
           <p className="mt-4 text-sm leading-relaxed text-white/75">
-            Prontuário antropométrico, montador de planos alimentares, calculadora
-            clínica e entrega profissional ao paciente — tudo em um só lugar.
+            Registre avaliações antropométricas, defina metas nutricionais e
+            entregue planos alimentares prontos para a rotina do paciente.
           </p>
 
           <ul className="mt-9 space-y-4 border-t border-white/12 pt-7">
@@ -111,8 +111,8 @@ export default async function LoginPage({
                 Bem-vinda de volta
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-nutri-muted">
-                Acesse com o e-mail e a senha cadastrados para acompanhar seus
-                pacientes e planos alimentares.
+                Entre com seu e-mail e senha para acessar os prontuários e
+                planos do consultório.
               </p>
             </div>
 
@@ -121,11 +121,10 @@ export default async function LoginPage({
             <div className="mt-8 border-t border-nutri-border pt-5 text-center text-xs text-nutri-muted">
               <p className="flex items-center justify-center gap-1.5">
                 <ShieldCheck className="h-3.5 w-3.5 text-nutri-primary" strokeWidth={1.75} aria-hidden />
-                Acesso exclusivo e criptografado
+                Ambiente restrito da nutricionista
               </p>
               <p className="mt-2">
-                Problemas para entrar? Fale com o suporte administrativo do
-                consultório.
+                Dificuldade para entrar? Fale com o suporte do consultório.
               </p>
             </div>
           </div>

@@ -18,11 +18,11 @@ export default function CalculadoraPage() {
         </span>
         <div className="min-w-0">
           <h2 className="text-lg font-bold tracking-[-0.02em] text-nutri-text">
-            Motor de cálculo nutricional
+            Calculadora nutricional
           </h2>
           <p className="mt-0.5 max-w-2xl text-sm leading-relaxed text-nutri-muted">
-            IMC OMS, comparação entre Mifflin-St Jeor e Harris-Benedict, GET,
-            metas em g/kg ou percentual, fibras e hidratação em tempo real.
+            Calcule IMC, compare Mifflin-St Jeor e Harris-Benedict, defina o GET
+            e ajuste metas de macronutrientes, fibras e hidratação.
           </p>
         </div>
       </section>

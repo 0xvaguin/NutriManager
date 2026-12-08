@@ -37,7 +37,7 @@ const ATALHOS = [
   {
     href: '/planos/novo',
     titulo: 'Montar plano alimentar',
-    descricao: 'Refeições, Tabela TACO e metas calculadas em tempo real.',
+    descricao: 'Refeições com alimentos da Tabela TACO e metas diárias.',
     icon: UtensilsCrossed,
   },
   {
@@ -83,16 +83,12 @@ export default async function DashboardPage() {
       <section className="rounded-card border border-nutri-border bg-nutri-primary px-5 py-6 text-white shadow-card sm:px-7 sm:py-7">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-2xl">
-            <p className="text-[11px] font-semibold tracking-[0.08em] text-white/70 uppercase">
-              Painel clínico
-            </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-[-0.02em] text-balance sm:text-3xl">
-              Pronta para cuidar de quem confia em você.
+            <h2 className="text-2xl font-bold tracking-[-0.02em] text-balance sm:text-3xl">
+              Resumo do consultório
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-white/75">
-              Comece cadastrando um paciente ou retome um plano alimentar em
-              andamento. Todos os cálculos seguem as diretrizes clínicas
-              configuradas.
+              Cadastre um novo paciente, registre uma avaliação antropométrica ou
+              retome um plano alimentar em andamento.
             </p>
           </div>
 
@@ -130,9 +126,9 @@ export default async function DashboardPage() {
         {/* Atalhos */}
         <Card>
           <CardHeader>
-            <CardTitle>Atalhos rápidos</CardTitle>
+            <CardTitle>Acesso rápido</CardTitle>
             <p className="mt-1 text-sm text-nutri-muted">
-              As ferramentas do dia a dia clínico.
+              Ações mais usadas durante a consulta.
             </p>
           </CardHeader>
           <CardContent className="space-y-2.5">

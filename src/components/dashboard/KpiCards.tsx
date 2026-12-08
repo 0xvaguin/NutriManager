@@ -33,9 +33,9 @@ export function KpiCards({ resumo }: KpiCardsProps) {
       icon: ClipboardList,
     },
     {
-      label: 'Planos com IA',
+      label: 'Planos sugeridos',
       value: resumo.planosComIa,
-      hint: 'Cardápios gerados pela Groq',
+      hint: 'Cardápios com sugestão automática',
       icon: Sparkles,
     },
   ]

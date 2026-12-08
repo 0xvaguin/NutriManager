@@ -17,6 +17,7 @@ import {
   User,
 } from 'lucide-react'
 import { AiSuggestDialog } from '@/components/planos/AiSuggestDialog'
+import { DuplicatePlanButton } from '@/components/planos/DuplicatePlanButton'
 import { ExportActions } from '@/components/planos/ExportActions'
 import { MacroSummaryBar } from '@/components/planos/MacroSummaryBar'
 import {
@@ -503,7 +504,7 @@ export function MealPlanBuilder({ initialData, perfil }: MealPlanBuilderProps) {
           {geradoPorIa && (
             <Badge tone="ai">
               <Sparkles className="h-3 w-3" strokeWidth={1.75} aria-hidden />
-              Assistido por IA
+              Sugestão automática
             </Badge>
           )}
 
@@ -514,8 +515,16 @@ export function MealPlanBuilder({ initialData, perfil }: MealPlanBuilderProps) {
             className="border-nutri-ai/40 text-nutri-ai hover:border-nutri-ai hover:bg-[#e6f7f5]/70 hover:text-nutri-ai"
           >
             <Sparkles className="h-4 w-4" strokeWidth={1.75} aria-hidden />
-            Gerar cardápio com IA
+            Sugerir cardápio
           </Button>
+
+          <DuplicatePlanButton
+            planoId={planoBase.id}
+            planoTitulo={titulo || planoBase.titulo}
+            pacienteId={paciente.id}
+            pacienteNome={paciente.nome}
+            hasUnsavedChanges={dirty}
+          />
 
           <Button
             size="sm"
@@ -607,7 +616,7 @@ export function MealPlanBuilder({ initialData, perfil }: MealPlanBuilderProps) {
             href={`/pacientes/${paciente.id}`}
             className="shrink-0 text-xs font-semibold text-nutri-primary underline-offset-4 hover:underline"
           >
-            Abrir prontuário completo →
+            Abrir prontuário completo
           </Link>
         </CardContent>
       </Card>
@@ -813,8 +822,8 @@ export function MealPlanBuilder({ initialData, perfil }: MealPlanBuilderProps) {
               Refeições do plano ({refeicoes.length})
             </h3>
             <p className="text-xs text-nutri-muted">
-              Adicione alimentos da Tabela TACO, ajuste gramaturas inline ou
-              peça substituições equivalentes por IA.
+              Adicione alimentos da Tabela TACO, ajuste as porções ou gere
+              opções de substituição.
             </p>
           </div>
           <Button variant="secondary" size="sm" onClick={handleAddMeal}>
@@ -830,8 +839,8 @@ export function MealPlanBuilder({ initialData, perfil }: MealPlanBuilderProps) {
                 Nenhuma refeição cadastrada neste plano.
               </p>
               <p className="max-w-md text-xs text-nutri-muted">
-                Crie uma refeição manualmente ou utilize a IA para sugerir um
-                cardápio completo com base na Tabela TACO.
+                Crie uma refeição manualmente ou gere uma sugestão inicial de
+                cardápio com base na Tabela TACO.
               </p>
               <div className="flex flex-wrap gap-2">
                 <Button variant="secondary" size="sm" onClick={handleAddMeal}>
@@ -844,7 +853,7 @@ export function MealPlanBuilder({ initialData, perfil }: MealPlanBuilderProps) {
                   onClick={() => setAiDialogOpen(true)}
                 >
                   <Sparkles className="h-4 w-4" strokeWidth={1.75} aria-hidden />
-                  Gerar cardápio com IA
+                  Sugerir cardápio
                 </Button>
               </div>
             </CardContent>

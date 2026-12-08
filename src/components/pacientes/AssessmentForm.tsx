@@ -288,8 +288,7 @@ export function AssessmentPreview({
       <div
         className={`rounded-xl border border-dashed border-nutri-border bg-nutri-bg px-4 py-6 text-center text-xs leading-relaxed text-nutri-muted ${className ?? ''}`}
       >
-        Informe peso e altura para visualizar IMC, TMB, GET e metas calóricas
-        em tempo real.
+        Informe peso e altura para conferir IMC, TMB, GET e metas calóricas.
       </div>
     )
   }
@@ -302,7 +301,7 @@ export function AssessmentPreview({
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-xs font-bold tracking-wide text-nutri-primary uppercase">
-          Prévia em tempo real
+          Prévia dos cálculos
         </p>
         <span className="text-[11px] tabular-nums text-nutri-muted">
           {idade} anos

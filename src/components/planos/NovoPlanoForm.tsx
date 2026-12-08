@@ -46,7 +46,7 @@ export function NovoPlanoForm({
     pacienteInicial?.avaliacao_id ?? null,
   )
   const [titulo, setTitulo] = useState(
-    pacienteInicial ? `Plano alimentar — ${pacienteInicial.nome}` : '',
+    pacienteInicial ? `Plano alimentar de ${pacienteInicial.nome}` : '',
   )
   const [status, setStatus] = useState<'rascunho' | 'ativo'>('rascunho')
   const [dataInicio, setDataInicio] = useState(() => todayISO())
@@ -93,7 +93,7 @@ export function NovoPlanoForm({
     if (!selecionado) return
 
     setAvaliacaoId(selecionado.avaliacao_id)
-    setTitulo(`Plano alimentar — ${selecionado.nome}`)
+    setTitulo(`Plano alimentar de ${selecionado.nome}`)
     setMetaCalorica(String(selecionado.meta_calorica_kcal))
     setMetaProteina(String(selecionado.meta_proteina_g))
     setMetaCarboidrato(String(selecionado.meta_carboidrato_g))
@@ -204,7 +204,7 @@ export function NovoPlanoForm({
             >
               {pacientes.map((paciente) => (
                 <option key={paciente.id} value={paciente.id}>
-                  {paciente.nome} — {LABELS_OBJETIVO[paciente.objetivo]}
+                  {paciente.nome} ({LABELS_OBJETIVO[paciente.objetivo]})
                 </option>
               ))}
             </Select>
@@ -223,7 +223,7 @@ export function NovoPlanoForm({
               id="titulo"
               value={titulo}
               onChange={(e) => setTitulo(e.target.value)}
-              placeholder="Ex.: Plano alimentar — Fase 1"
+              placeholder="Ex.: Plano alimentar, Fase 1"
               maxLength={160}
               required
             />

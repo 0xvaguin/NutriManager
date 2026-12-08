@@ -123,7 +123,7 @@ export function exportMealPlanToPdf(params: ExportPlanParams): void {
   doc.setTextColor(255, 255, 255)
   doc.setFont('helvetica', 'bold')
   doc.setFontSize(14)
-  doc.text(`${nutri.nome} — Nutricionista`, margin, 11)
+  doc.text(`${nutri.nome}, Nutricionista`, margin, 11)
 
   doc.setFont('helvetica', 'normal')
   doc.setFontSize(9)
@@ -213,7 +213,7 @@ export function exportMealPlanToPdf(params: ExportPlanParams): void {
     doc.setFontSize(8.5)
     doc.setTextColor(...TEXT_MUTED)
     doc.text(
-      `Meta sugerida de fibras: ${formatNumber(plano.meta_fibra_g, 1)} g/dia — Priorize saciedade, ritmo alimentar e hidratação adequada.`,
+      `Meta sugerida de fibras: ${formatNumber(plano.meta_fibra_g, 1)} g/dia. Priorize saciedade, ritmo alimentar e hidratação adequada.`,
       margin + 4,
       y + 11,
     )
@@ -235,7 +235,7 @@ export function exportMealPlanToPdf(params: ExportPlanParams): void {
     doc.setFont('helvetica', 'bold')
     doc.setFontSize(10.5)
     doc.setTextColor(...SAGE_GREEN)
-    doc.text(`${refeicao.horario} — ${refeicao.nome}`, margin, y)
+    doc.text(`${refeicao.horario} - ${refeicao.nome}`, margin, y)
     y += 4.5
 
     if (refeicao.observacoes?.trim()) {
@@ -274,7 +274,7 @@ export function exportMealPlanToPdf(params: ExportPlanParams): void {
 
       const alimentoCell = `${item.alimento_nome}${subsText}`
       const qtdCell = `${formatNumber(item.quantidade_g, 0)} g`
-      const medidaCell = item.medida_caseira?.trim() || '—'
+      const medidaCell = item.medida_caseira?.trim() || '-'
 
       if (ocultarCalorias) {
         return [alimentoCell, qtdCell, medidaCell]
@@ -305,7 +305,7 @@ export function exportMealPlanToPdf(params: ExportPlanParams): void {
       body:
         body.length > 0
           ? body
-          : [ocultarCalorias ? ['Nenhum alimento cadastrado', '—', '—'] : ['Nenhum alimento cadastrado', '—', '—', '—', '—']],
+          : [ocultarCalorias ? ['Nenhum alimento cadastrado', '-', '-'] : ['Nenhum alimento cadastrado', '-', '-', '-', '-']],
       foot,
       showFoot: 'lastPage',
       theme: 'grid',
@@ -422,7 +422,7 @@ export function buildWhatsAppPlanText(params: ExportPlanParams): string {
   }
 
   for (const refeicao of refeicoes) {
-    lines.push('', `*${refeicao.horario} — ${refeicao.nome}*`)
+    lines.push('', `*${refeicao.horario} - ${refeicao.nome}*`)
 
     if (refeicao.observacoes?.trim()) {
       lines.push(`_${refeicao.observacoes.trim()}_`)
@@ -439,7 +439,7 @@ export function buildWhatsAppPlanText(params: ExportPlanParams): string {
       const primeiraSub = item.substituicoes?.[0]
       if (primeiraSub) {
         lines.push(
-          `  ↳ Substituição: ${primeiraSub.alimento_nome} (${formatSubstituicaoMedida(primeiraSub)})`,
+          `  Substituição: ${primeiraSub.alimento_nome} (${formatSubstituicaoMedida(primeiraSub)})`,
         )
       }
     }
