@@ -93,6 +93,14 @@ export function AiSuggestDialog({
         | null
 
       if (!response.ok) {
+        if (response.status === 429) {
+          setErro(
+            json?.error ||
+              'Muitas solicitações à IA em sequência. Aguarde alguns segundos e tente novamente.',
+          )
+          return
+        }
+
         if (response.status === 503) {
           setErro(
             json?.error ||
@@ -307,6 +315,7 @@ export function AiSuggestDialog({
                       onChange={(event) =>
                         setSubstituirOrientacoes(event.target.checked)
                       }
+                      disabled={loading}
                       className="h-4 w-4 accent-nutri-primary"
                     />
                     Substituir orientações gerais atuais do plano

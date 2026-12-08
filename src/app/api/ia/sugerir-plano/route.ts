@@ -3,6 +3,7 @@ import {
   GroqConfigError,
   sugerirPlanoComIa,
   sugerirPlanoInputSchema,
+  verificarRateLimitIa,
 } from '@/lib/ai/groq'
 import { detalhesZod, requireApiUser } from '@/lib/supabase/api'
 
@@ -17,6 +18,17 @@ export const dynamic = 'force-dynamic'
 export async function POST(request: NextRequest) {
   const auth = await requireApiUser()
   if (!auth.ok) return auth.response
+
+  const limit = verificarRateLimitIa(auth.userId)
+  if (!limit.ok) {
+    return NextResponse.json(
+      { error: limit.message },
+      {
+        status: 429,
+        headers: { 'Retry-After': String(limit.retryAfterSec) },
+      },
+    )
+  }
 
   let body: unknown
   try {

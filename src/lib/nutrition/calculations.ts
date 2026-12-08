@@ -623,11 +623,11 @@ export const LABELS_OBJETIVO: Record<Objetivo, string> = {
 
 /** Rótulos pt-BR dos níveis de atividade. */
 export const LABELS_ATIVIDADE: Record<NivelAtividade, string> = {
-  sedentario: 'Sedentário',
-  leve: 'Leve',
-  moderado: 'Moderado',
-  intenso: 'Intenso',
-  muito_intenso: 'Muito intenso',
+  sedentario: 'Sedentário (sem exercício/rotina sentada)',
+  leve: 'Leve (treino 1–2x na semana)',
+  moderado: 'Moderado (treino 3–5x na semana)',
+  intenso: 'Intenso (treino 6–7x na semana)',
+  muito_intenso: 'Muito intenso (atleta/2 treinos ao dia)',
 }
 
 /** Rótulos pt-BR das fórmulas de TMB. */

@@ -9,7 +9,12 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Select } from '@/components/ui/select'
 import { Skeleton } from '@/components/ui/skeleton'
-import { calcularItemTaco } from '@/lib/nutrition/calculations'
+import { calcularItemTaco, round1 } from '@/lib/nutrition/calculations'
+import {
+  converterMedidaParaGramas,
+  formatarMedidaCaseira,
+  obterMedidasCaseiras,
+} from '@/lib/nutrition/household-measures'
 import { cn, formatInteger, formatNumber } from '@/lib/utils'
 import type { SubstituicaoItem } from '@/types/database'
 import type { TacoFood } from '@/types/nutrition'
@@ -63,6 +68,7 @@ export function TacoFoodSearchModal({
   const [loading, setLoading] = useState(false)
   const [erro, setErro] = useState<string | null>(null)
   const [selectedFood, setSelectedFood] = useState<TacoFood | null>(null)
+  const [unidadeId, setUnidadeId] = useState('g')
   const [quantidade, setQuantidade] = useState('100')
   const [medidaCaseira, setMedidaCaseira] = useState('')
 
@@ -114,27 +120,113 @@ export function TacoFoodSearchModal({
     }
   }, [open, q, categoria])
 
-  const quantidadeNum = parseQuantidade(quantidade)
+  const medidasDisponiveis = useMemo(() => {
+    if (!selectedFood) return []
+    return obterMedidasCaseiras(selectedFood.nome, selectedFood.categoria, {
+      label: selectedFood.medida_caseira_padrao,
+      gramas: selectedFood.gramas_medida_padrao,
+    })
+  }, [selectedFood])
+
+  const medidaAtiva = useMemo(
+    () => medidasDisponiveis.find((m) => m.id === unidadeId) ?? null,
+    [medidasDisponiveis, unidadeId],
+  )
+
+  const quantidadeInputNum = parseQuantidade(quantidade)
+
+  const quantidadeGramas = useMemo(() => {
+    if (quantidadeInputNum === null) return null
+    return medidaAtiva
+      ? converterMedidaParaGramas(quantidadeInputNum, medidaAtiva.gramas)
+      : round1(quantidadeInputNum)
+  }, [quantidadeInputNum, medidaAtiva])
+
   const valores = useMemo(() => {
-    if (!selectedFood || quantidadeNum === null) return null
-    return calcularItemTaco(selectedFood, quantidadeNum)
-  }, [selectedFood, quantidadeNum])
+    if (!selectedFood || quantidadeGramas === null || quantidadeGramas <= 0) {
+      return null
+    }
+    return calcularItemTaco(selectedFood, quantidadeGramas)
+  }, [selectedFood, quantidadeGramas])
+
+  const previewMedida = useMemo(() => {
+    if (
+      !medidaAtiva ||
+      quantidadeInputNum === null ||
+      quantidadeGramas === null ||
+      quantidadeGramas <= 0
+    ) {
+      return null
+    }
+    const gramasTexto = Number.isInteger(quantidadeGramas)
+      ? formatInteger(quantidadeGramas)
+      : formatNumber(quantidadeGramas, 1)
+    return `${formatarMedidaCaseira(quantidadeInputNum, medidaAtiva)} (${gramasTexto}g)`
+  }, [medidaAtiva, quantidadeInputNum, quantidadeGramas])
 
   function selecionarAlimento(food: TacoFood) {
     setSelectedFood(food)
+    setUnidadeId('g')
     setQuantidade(String(food.gramas_medida_padrao ?? 100))
     setMedidaCaseira(food.medida_caseira_padrao ?? '')
   }
 
+  function handleUnidadeChange(novoUnidadeId: string) {
+    const novaMedida =
+      medidasDisponiveis.find((m) => m.id === novoUnidadeId) ?? null
+    const gramasAtuais = quantidadeGramas
+
+    setUnidadeId(novoUnidadeId)
+
+    if (!novaMedida) {
+      if (gramasAtuais !== null && gramasAtuais > 0) {
+        setQuantidade(String(gramasAtuais))
+      }
+      return
+    }
+
+    if (gramasAtuais !== null && gramasAtuais > 0) {
+      const novaQtdRaw = round1(gramasAtuais / novaMedida.gramas)
+      const novaQtd = novaQtdRaw > 0 ? novaQtdRaw : 1
+      setQuantidade(String(novaQtd))
+      setMedidaCaseira(formatarMedidaCaseira(novaQtd, novaMedida))
+    } else {
+      setQuantidade('1')
+      setMedidaCaseira(formatarMedidaCaseira(1, novaMedida))
+    }
+  }
+
+  function handleQuantidadeChange(rawValue: string) {
+    setQuantidade(rawValue)
+    if (!medidaAtiva) return
+    const parsed = parseQuantidade(rawValue)
+    if (parsed !== null) {
+      setMedidaCaseira(formatarMedidaCaseira(parsed, medidaAtiva))
+    }
+  }
+
   function handleConfirm() {
-    if (!selectedFood || quantidadeNum === null || !valores) return
+    if (
+      !selectedFood ||
+      quantidadeGramas === null ||
+      quantidadeGramas <= 0 ||
+      !valores
+    ) {
+      return
+    }
+
+    const medidaFinal =
+      medidaCaseira.trim() ||
+      (medidaAtiva && quantidadeInputNum !== null
+        ? formatarMedidaCaseira(quantidadeInputNum, medidaAtiva)
+        : null)
 
     onAddItem({
       taco_id: selectedFood.id,
       alimento_nome: selectedFood.nome,
       categoria_taco: selectedFood.categoria,
-      quantidade_g: quantidadeNum,
-      medida_caseira: medidaCaseira.trim() || null,
+      quantidade_g: quantidadeGramas,
+      medida_caseira: medidaFinal,
       calorias_kcal: valores.calorias_kcal,
       proteina_g: valores.proteina_g,
       carboidrato_g: valores.carboidrato_g,
@@ -166,7 +258,7 @@ export function TacoFoodSearchModal({
           <Button
             size="sm"
             onClick={handleConfirm}
-            disabled={!selectedFood || quantidadeNum === null}
+            disabled={!selectedFood || quantidadeGramas === null || quantidadeGramas <= 0}
           >
             <Plus className="h-4 w-4" strokeWidth={1.75} aria-hidden />
             Adicionar à refeição
@@ -294,19 +386,42 @@ export function TacoFoodSearchModal({
                 </p>
               </div>
 
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="space-y-3">
                 <div className="space-y-1.5">
-                  <Label htmlFor="taco-modal-qtd">Quantidade (g)</Label>
-                  <Input
-                    id="taco-modal-qtd"
-                    type="number"
-                    inputMode="decimal"
-                    min={1}
-                    step="any"
-                    value={quantidade}
-                    onChange={(event) => setQuantidade(event.target.value)}
-                    className="tabular-nums"
-                  />
+                  <Label htmlFor="taco-modal-qtd">
+                    {medidaAtiva ? 'Quantidade' : 'Quantidade (g)'}
+                  </Label>
+                  <div className="flex items-center gap-2">
+                    <Input
+                      id="taco-modal-qtd"
+                      type="number"
+                      inputMode="decimal"
+                      min={medidaAtiva ? 0.1 : 1}
+                      step="any"
+                      value={quantidade}
+                      onChange={(event) => handleQuantidadeChange(event.target.value)}
+                      className="w-24 shrink-0 tabular-nums"
+                    />
+                    <Select
+                      id="taco-modal-unidade"
+                      value={unidadeId}
+                      onChange={(event) => handleUnidadeChange(event.target.value)}
+                      aria-label="Unidade de medida"
+                      className="min-w-0 flex-1"
+                    >
+                      <option value="g">Gramas (g)</option>
+                      {medidasDisponiveis.map((option) => (
+                        <option key={option.id} value={option.id}>
+                          {option.label}
+                        </option>
+                      ))}
+                    </Select>
+                  </div>
+                  {previewMedida && (
+                    <p className="text-xs font-semibold tabular-nums text-nutri-primary">
+                      {previewMedida}
+                    </p>
+                  )}
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="taco-modal-medida">Medida caseira</Label>

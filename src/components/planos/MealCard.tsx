@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowDown,
   ArrowUp,
@@ -17,7 +17,15 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
+import { Select } from '@/components/ui/select'
 import { calcularTotaisItens, round1 } from '@/lib/nutrition/calculations'
+import {
+  converterMedidaParaGramas,
+  detectarMedidaDaString,
+  formatarMedidaCaseira,
+  obterMedidasCaseiras,
+  type MedidaCaseiraOption,
+} from '@/lib/nutrition/household-measures'
 import { formatInteger, formatNumber } from '@/lib/utils'
 import type { SubstituicaoItem } from '@/types/database'
 import type { AiMealReplacement } from '@/types/nutrition'
@@ -76,6 +84,31 @@ interface MealItemRowProps {
   onRemove: () => void
 }
 
+function resolverPorcaoInicial(
+  quantidadeG: number,
+  medidaCaseira: string | null,
+  opcoes: MedidaCaseiraOption[],
+): { unidadeId: string; qtdInput: string } {
+  const detectada = detectarMedidaDaString(medidaCaseira, opcoes)
+  if (
+    detectada &&
+    Math.abs(
+      converterMedidaParaGramas(detectada.quantidade, detectada.option.gramas) -
+        quantidadeG,
+    ) <= 1
+  ) {
+    return {
+      unidadeId: detectada.option.id,
+      qtdInput: String(detectada.quantidade),
+    }
+  }
+
+  return {
+    unidadeId: 'g',
+    qtdInput: String(quantidadeG),
+  }
+}
+
 function MealItemRow({
   item,
   restricoesAlimentares,
@@ -83,32 +116,148 @@ function MealItemRow({
   onUpdate,
   onRemove,
 }: MealItemRowProps) {
-  const [qtdInput, setQtdInput] = useState(String(item.quantidade_g))
+  const medidasDisponiveis = useMemo(
+    () => obterMedidasCaseiras(item.alimento_nome, item.categoria_taco),
+    [item.alimento_nome, item.categoria_taco],
+  )
+
+  const [unidadeId, setUnidadeId] = useState<string>(
+    () =>
+      resolverPorcaoInicial(
+        item.quantidade_g,
+        item.medida_caseira,
+        medidasDisponiveis,
+      ).unidadeId,
+  )
+  const [qtdInput, setQtdInput] = useState<string>(
+    () =>
+      resolverPorcaoInicial(
+        item.quantidade_g,
+        item.medida_caseira,
+        medidasDisponiveis,
+      ).qtdInput,
+  )
   const [loadingAi, setLoadingAi] = useState(false)
   const [aiError, setAiError] = useState<string | null>(null)
   const [aiSuggestions, setAiSuggestions] = useState<
     AiMealReplacement['substituicoes'] | null
   >(null)
 
+  const prevSnapshotRef = useRef({
+    alimentoKey: `${item.alimento_nome}|${item.categoria_taco ?? ''}`,
+    quantidadeG: item.quantidade_g,
+  })
+  const stateRef = useRef({
+    unidadeId,
+    qtdInput,
+    medidaCaseira: item.medida_caseira,
+  })
+
   useEffect(() => {
-    setQtdInput(String(item.quantidade_g))
-  }, [item.quantidade_g])
+    stateRef.current = {
+      unidadeId,
+      qtdInput,
+      medidaCaseira: item.medida_caseira,
+    }
+  })
 
-  function handleQuantidadeChange(rawValue: string) {
-    setQtdInput(rawValue)
-    const normalized = rawValue.trim().replace(',', '.')
-    const novaQtd = Number(normalized)
-    if (!Number.isFinite(novaQtd) || novaQtd <= 0) return
+  useEffect(() => {
+    const alimentoKey = `${item.alimento_nome}|${item.categoria_taco ?? ''}`
+    const prev = prevSnapshotRef.current
 
+    if (prev.alimentoKey !== alimentoKey) {
+      prevSnapshotRef.current = {
+        alimentoKey,
+        quantidadeG: item.quantidade_g,
+      }
+      const inicial = resolverPorcaoInicial(
+        item.quantidade_g,
+        stateRef.current.medidaCaseira,
+        medidasDisponiveis,
+      )
+      setUnidadeId(inicial.unidadeId)
+      setQtdInput(inicial.qtdInput)
+      return
+    }
+
+    if (prev.quantidadeG === item.quantidade_g) {
+      return
+    }
+    prevSnapshotRef.current = {
+      alimentoKey,
+      quantidadeG: item.quantidade_g,
+    }
+
+    const medidaAtual =
+      medidasDisponiveis.find((m) => m.id === stateRef.current.unidadeId) ??
+      null
+    const parsed = Number(stateRef.current.qtdInput.trim().replace(',', '.'))
+    const gramasDoInput =
+      Number.isFinite(parsed) && parsed > 0
+        ? medidaAtual
+          ? converterMedidaParaGramas(parsed, medidaAtual.gramas)
+          : round1(parsed)
+        : null
+
+    if (
+      gramasDoInput !== null &&
+      Math.abs(gramasDoInput - item.quantidade_g) <= 0.1
+    ) {
+      return
+    }
+
+    if (medidaAtual) {
+      const novaQtdMedida = round1(item.quantidade_g / medidaAtual.gramas)
+      setQtdInput(String(novaQtdMedida > 0 ? novaQtdMedida : 1))
+    } else {
+      setQtdInput(String(item.quantidade_g))
+    }
+  }, [
+    item.alimento_nome,
+    item.categoria_taco,
+    item.quantidade_g,
+    medidasDisponiveis,
+  ])
+
+  const medidaAtiva = useMemo(
+    () => medidasDisponiveis.find((m) => m.id === unidadeId) ?? null,
+    [medidasDisponiveis, unidadeId],
+  )
+
+  const previewMedida = useMemo(() => {
+    if (!medidaAtiva) return null
+    const parsed = Number(qtdInput.trim().replace(',', '.'))
+    if (!Number.isFinite(parsed) || parsed <= 0) return null
+    const gramasEquiv = converterMedidaParaGramas(parsed, medidaAtiva.gramas)
+    if (gramasEquiv <= 0) return null
+    const gramasTexto = Number.isInteger(gramasEquiv)
+      ? formatInteger(gramasEquiv)
+      : formatNumber(gramasEquiv, 1)
+    return `${formatarMedidaCaseira(parsed, medidaAtiva)} (${gramasTexto}g)`
+  }, [medidaAtiva, qtdInput])
+
+  function aplicarNovaQuantidadeGramas(
+    novaQtdG: number,
+    novaMedidaCaseira?: string | null,
+  ) {
     onUpdate((current) => {
       const qtdAnterior = current.quantidade_g
       if (!Number.isFinite(qtdAnterior) || qtdAnterior <= 0) {
-        return { ...current, quantidade_g: novaQtd }
+        return {
+          ...current,
+          quantidade_g: novaQtdG,
+          ...(novaMedidaCaseira !== undefined
+            ? { medida_caseira: novaMedidaCaseira }
+            : {}),
+        }
       }
-      const razao = novaQtd / qtdAnterior
+      const razao = novaQtdG / qtdAnterior
       return {
         ...current,
-        quantidade_g: novaQtd,
+        quantidade_g: novaQtdG,
+        ...(novaMedidaCaseira !== undefined
+          ? { medida_caseira: novaMedidaCaseira }
+          : {}),
         calorias_kcal: round1(current.calorias_kcal * razao),
         proteina_g: round1(current.proteina_g * razao),
         carboidrato_g: round1(current.carboidrato_g * razao),
@@ -118,10 +267,52 @@ function MealItemRow({
     })
   }
 
+  function handleUnidadeChange(novoUnidadeId: string) {
+    const novaMedida =
+      medidasDisponiveis.find((m) => m.id === novoUnidadeId) ?? null
+
+    if (!novaMedida) {
+      setUnidadeId('g')
+      setQtdInput(String(item.quantidade_g))
+      return
+    }
+
+    const qtdMedidaRaw = round1(item.quantidade_g / novaMedida.gramas)
+    const novaQtdMedida = qtdMedidaRaw > 0 ? qtdMedidaRaw : 1
+    const novaQtdG = converterMedidaParaGramas(novaQtdMedida, novaMedida.gramas)
+    const medidaTexto = formatarMedidaCaseira(novaQtdMedida, novaMedida)
+
+    setUnidadeId(novaMedida.id)
+    setQtdInput(String(novaQtdMedida))
+    aplicarNovaQuantidadeGramas(novaQtdG, medidaTexto)
+  }
+
+  function handleQuantidadeChange(rawValue: string) {
+    setQtdInput(rawValue)
+    const normalized = rawValue.trim().replace(',', '.')
+    const parsed = Number(normalized)
+    if (!Number.isFinite(parsed) || parsed <= 0) return
+
+    if (medidaAtiva) {
+      const novaQtdG = converterMedidaParaGramas(parsed, medidaAtiva.gramas)
+      if (novaQtdG <= 0) return
+      const medidaTexto = formatarMedidaCaseira(parsed, medidaAtiva)
+      aplicarNovaQuantidadeGramas(novaQtdG, medidaTexto)
+      return
+    }
+
+    aplicarNovaQuantidadeGramas(parsed)
+  }
+
   function handleQuantidadeBlur() {
     const parsed = Number(qtdInput.trim().replace(',', '.'))
     if (!Number.isFinite(parsed) || parsed <= 0) {
-      setQtdInput(String(item.quantidade_g))
+      if (medidaAtiva) {
+        const restaurada = round1(item.quantidade_g / medidaAtiva.gramas)
+        setQtdInput(String(restaurada > 0 ? restaurada : 1))
+      } else {
+        setQtdInput(String(item.quantidade_g))
+      }
     }
   }
 
@@ -242,23 +433,44 @@ function MealItemRow({
             {formatNumber(item.gordura_g, 1)}g
             {item.categoria_taco ? ` · ${item.categoria_taco}` : ''}
           </p>
+          {previewMedida && (
+            <p className="mt-0.5 text-[11px] font-semibold tabular-nums text-nutri-primary">
+              {previewMedida}
+            </p>
+          )}
         </div>
 
         {/* Controles inline de porção e ações */}
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1.5">
             <Input
               type="number"
               inputMode="decimal"
-              min={1}
+              min={medidaAtiva ? 0.1 : 1}
               step="any"
               value={qtdInput}
               onChange={(event) => handleQuantidadeChange(event.target.value)}
               onBlur={handleQuantidadeBlur}
-              aria-label={`Quantidade em gramas de ${item.alimento_nome}`}
-              className="h-9 w-20 px-2.5 text-right text-xs font-semibold tabular-nums"
+              aria-label={
+                medidaAtiva
+                  ? `Quantidade em ${medidaAtiva.plural} de ${item.alimento_nome}`
+                  : `Quantidade em gramas de ${item.alimento_nome}`
+              }
+              className="h-9 w-18 px-2.5 text-right text-xs font-semibold tabular-nums"
             />
-            <span className="text-xs font-medium text-nutri-muted">g</span>
+            <Select
+              value={unidadeId}
+              onChange={(event) => handleUnidadeChange(event.target.value)}
+              aria-label={`Unidade de medida de ${item.alimento_nome}`}
+              className="h-9 w-auto min-w-[125px] max-w-[180px] px-2.5 pr-7 text-xs font-medium"
+            >
+              <option value="g">Gramas (g)</option>
+              {medidasDisponiveis.map((option) => (
+                <option key={option.id} value={option.id}>
+                  {option.label}
+                </option>
+              ))}
+            </Select>
           </div>
 
           <Input
