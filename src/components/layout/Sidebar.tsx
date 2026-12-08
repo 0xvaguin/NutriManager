@@ -25,7 +25,7 @@ const NAV_ITEMS: NavItem[] = [
   { href: '/dashboard', label: 'Visão geral', icon: LayoutDashboard },
   { href: '/pacientes', label: 'Pacientes', icon: Users },
   { href: '/planos', label: 'Planos alimentares', icon: UtensilsCrossed },
-  { href: '/calculadora', label: 'Calculadora clínica', icon: Calculator },
+  { href: '/calculadora', label: 'Calculadora', icon: Calculator },
   { href: '/configuracoes', label: 'Configurações', icon: Settings },
 ]
 
@@ -58,29 +58,33 @@ export function Sidebar({ open, onClose }: SidebarProps) {
         aria-hidden={!open}
         onClick={onClose}
         className={cn(
-          'fixed inset-0 z-40 bg-nutri-text/40 backdrop-blur-sm transition-opacity lg:hidden',
+          'fixed inset-0 z-40 bg-nutri-text/30 backdrop-blur-xs transition-opacity duration-150 nutri-spring lg:hidden',
           open ? 'opacity-100' : 'pointer-events-none opacity-0',
         )}
       />
 
       <aside
         className={cn(
-          'fixed inset-y-0 left-0 z-50 flex w-72 flex-col bg-nutri-primary text-white transition-transform duration-200 ease-out',
-          'lg:sticky lg:top-0 lg:z-0 lg:h-screen lg:w-64 lg:translate-x-0 xl:w-72',
+          'nutri-glass-sidebar fixed inset-y-0 left-0 z-50 flex w-72 flex-col text-nutri-text transition-transform duration-200 nutri-spring',
+          'lg:sticky lg:top-0 lg:z-20 lg:h-screen lg:w-64 lg:translate-x-0 xl:w-68',
           open ? 'translate-x-0' : '-translate-x-full',
         )}
         aria-label="Navegação principal"
       >
         <div className="flex items-center justify-between px-5 pt-6 pb-5">
-          <Link href="/dashboard" className="flex items-center gap-3" onClick={onClose}>
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/12 ring-1 ring-white/15">
-              <Leaf className="h-6 w-6 text-nutri-secondary" aria-hidden />
+          <Link
+            href="/dashboard"
+            className="flex min-w-0 items-center gap-3 rounded-xl transition-transform duration-150 active:scale-[0.98]"
+            onClick={onClose}
+          >
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-nutri-primary text-white shadow-xs">
+              <Leaf className="h-5 w-5" strokeWidth={1.75} aria-hidden />
             </span>
             <span className="min-w-0">
-              <span className="block truncate text-sm font-extrabold tracking-tight">
+              <span className="block truncate text-sm font-bold tracking-[-0.02em] text-nutri-text">
                 {nutriName}
               </span>
-              <span className="block truncate text-[11px] font-medium text-white/65">
+              <span className="block truncate text-[11px] font-medium text-nutri-muted">
                 {nutriCrn}
               </span>
             </span>
@@ -89,17 +93,14 @@ export function Sidebar({ open, onClose }: SidebarProps) {
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-2 text-white/70 hover:bg-white/10 hover:text-white lg:hidden"
+            className="rounded-lg p-2 text-nutri-muted transition-colors duration-150 hover:bg-white/70 hover:text-nutri-text active:scale-[0.98] lg:hidden"
             aria-label="Fechar menu"
           >
-            <X className="h-5 w-5" />
+            <X className="h-5 w-5" strokeWidth={1.75} />
           </button>
         </div>
 
-        <nav className="flex-1 space-y-1 overflow-y-auto px-3 scrollbar-thin">
-          <p className="px-3 pt-2 pb-2 text-[10px] font-bold tracking-[0.18em] text-white/40 uppercase">
-            Clínica
-          </p>
+        <nav className="flex-1 space-y-1 overflow-y-auto px-3 pt-1 scrollbar-thin">
           {NAV_ITEMS.map((item) => {
             const active =
               pathname === item.href || pathname.startsWith(`${item.href}/`)
@@ -112,17 +113,21 @@ export function Sidebar({ open, onClose }: SidebarProps) {
                 onClick={onClose}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors',
+                  'group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium',
+                  'transition-[transform,background-color,color,box-shadow] duration-150 nutri-spring active:scale-[0.98]',
                   active
-                    ? 'bg-white text-nutri-primary shadow-sm'
-                    : 'text-white/75 hover:bg-white/10 hover:text-white',
+                    ? 'bg-nutri-card font-semibold text-nutri-primary shadow-xs ring-1 ring-nutri-border/80'
+                    : 'text-nutri-text/75 hover:bg-white/60 hover:text-nutri-text',
                 )}
               >
                 <Icon
                   className={cn(
-                    'h-[18px] w-[18px] shrink-0',
-                    active ? 'text-nutri-primary' : 'text-white/60 group-hover:text-white',
+                    'h-[18px] w-[18px] shrink-0 transition-colors duration-150',
+                    active
+                      ? 'text-nutri-primary'
+                      : 'text-nutri-muted group-hover:text-nutri-text',
                   )}
+                  strokeWidth={1.75}
                   aria-hidden
                 />
                 <span className="truncate">{item.label}</span>
@@ -131,21 +136,22 @@ export function Sidebar({ open, onClose }: SidebarProps) {
           })}
         </nav>
 
-        <div className="mt-auto space-y-3 border-t border-white/10 p-3">
-          <div className="rounded-xl bg-white/8 px-3 py-3">
-            <p className="text-[10px] font-bold tracking-[0.16em] text-white/40 uppercase">
-              Perfil
+        <div className="mt-auto space-y-2 p-3">
+          <div className="rounded-xl border border-nutri-border/70 bg-white/75 px-3.5 py-2.5">
+            <p className="truncate text-xs font-semibold text-nutri-text">
+              {nutriHandle}
             </p>
-            <p className="mt-1 truncate text-sm font-semibold text-white">{nutriHandle}</p>
-            <p className="text-[11px] text-white/55">Nutrição clínica e comportamental</p>
+            <p className="truncate text-[11px] text-nutri-muted">
+              Nutrição clínica e comportamental
+            </p>
           </div>
 
           <button
             type="button"
             onClick={handleLogout}
-            className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+            className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-nutri-muted transition-[transform,background-color,color] duration-150 nutri-spring hover:bg-white/65 hover:text-nutri-text active:scale-[0.98]"
           >
-            <LogOut className="h-[18px] w-[18px]" aria-hidden />
+            <LogOut className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden />
             Sair da conta
           </button>
         </div>

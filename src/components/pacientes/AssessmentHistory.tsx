@@ -1,4 +1,5 @@
 import {
+  ChevronDown,
   ClipboardList,
   Droplets,
   Minus,
@@ -40,7 +41,7 @@ function EvolucaoPeso({ avaliacoes }: { avaliacoes: Avaliacao[] }) {
   })
 
   return (
-    <div className="rounded-xl border border-nutri-border bg-nutri-bg/50 p-3">
+    <div className="rounded-xl border border-nutri-border bg-nutri-bg p-3">
       <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] text-nutri-muted">
         <span className="font-semibold tracking-wide uppercase">
           Evolução do peso
@@ -89,7 +90,7 @@ function Variacao({
   if (valor === null) {
     return (
       <span className="inline-flex items-center gap-1 text-xs text-nutri-muted">
-        <Minus className="h-3 w-3" aria-hidden />
+        <Minus className="h-3 w-3" strokeWidth={1.75} aria-hidden />
         Primeira avaliação
       </span>
     )
@@ -98,7 +99,7 @@ function Variacao({
   if (Math.abs(valor) < 0.05) {
     return (
       <span className="inline-flex items-center gap-1 text-xs text-nutri-muted">
-        <Minus className="h-3 w-3" aria-hidden />
+        <Minus className="h-3 w-3" strokeWidth={1.75} aria-hidden />
         Sem alteração
       </span>
     )
@@ -114,9 +115,9 @@ function Variacao({
       }`}
     >
       {positivo ? (
-        <TrendingUp className="h-3 w-3" aria-hidden />
+        <TrendingUp className="h-3 w-3" strokeWidth={1.75} aria-hidden />
       ) : (
-        <TrendingDown className="h-3 w-3" aria-hidden />
+        <TrendingDown className="h-3 w-3" strokeWidth={1.75} aria-hidden />
       )}
       {positivo ? '+' : ''}
       {formatNumber(valor)} {unidade}
@@ -154,35 +155,37 @@ export function AssessmentHistory({ avaliacoes }: AssessmentHistoryProps) {
     ? Number(atual.meta_calorica_kcal) - Number(anterior.meta_calorica_kcal)
     : null
 
+  const observacoes = avaliacoes.filter((avaliacao) => avaliacao.observacoes)
+
   return (
     <Card>
       <CardHeader className="flex-row flex-wrap items-start justify-between gap-2">
         <div>
           <CardTitle>Histórico de avaliações</CardTitle>
-          <p className="mt-1 text-sm text-nutri-muted">
+          <p className="mt-1 text-sm tabular-nums text-nutri-muted">
             {avaliacoes.length}{' '}
             {avaliacoes.length === 1 ? 'avaliação registrada' : 'avaliações registradas'}
           </p>
         </div>
         <Badge tone="primary">
-          <Scale className="h-3 w-3" aria-hidden />
+          <Scale className="h-3 w-3" strokeWidth={1.75} aria-hidden />
           {formatNumber(Number(atual.peso_kg))} kg atuais
         </Badge>
       </CardHeader>
 
       <CardContent className="space-y-4">
         <div className="grid gap-3 sm:grid-cols-3">
-          <div className="rounded-xl border border-nutri-border bg-white p-3">
+          <div className="rounded-xl border border-nutri-border bg-nutri-card p-3">
             <p className="nutri-label">Peso</p>
-            <p className="mt-1 text-xl font-extrabold tabular-nums text-nutri-text">
+            <p className="mt-1 text-xl font-bold tracking-[-0.02em] tabular-nums text-nutri-text">
               {formatNumber(Number(atual.peso_kg))} kg
             </p>
             <Variacao valor={variacaoPeso} unidade="kg" positivoRuim />
           </div>
 
-          <div className="rounded-xl border border-nutri-border bg-white p-3">
+          <div className="rounded-xl border border-nutri-border bg-nutri-card p-3">
             <p className="nutri-label">IMC</p>
-            <p className="mt-1 text-xl font-extrabold tabular-nums text-nutri-text">
+            <p className="mt-1 text-xl font-bold tracking-[-0.02em] tabular-nums text-nutri-text">
               {formatNumber(Number(atual.imc))}
             </p>
             <p className="mt-0.5 text-xs text-nutri-muted">
@@ -191,9 +194,9 @@ export function AssessmentHistory({ avaliacoes }: AssessmentHistoryProps) {
             <Variacao valor={variacaoImc} unidade="pts" positivoRuim />
           </div>
 
-          <div className="rounded-xl border border-nutri-border bg-white p-3">
+          <div className="rounded-xl border border-nutri-border bg-nutri-card p-3">
             <p className="nutri-label">Meta calórica</p>
-            <p className="mt-1 text-xl font-extrabold tabular-nums text-nutri-text">
+            <p className="mt-1 text-xl font-bold tracking-[-0.02em] tabular-nums text-nutri-text">
               {formatKcal(Number(atual.meta_calorica_kcal))}
             </p>
             <Variacao valor={variacaoMeta} unidade="kcal" />
@@ -202,10 +205,10 @@ export function AssessmentHistory({ avaliacoes }: AssessmentHistoryProps) {
 
         <EvolucaoPeso avaliacoes={avaliacoes} />
 
-        <div className="overflow-x-auto rounded-xl border border-nutri-border">
+        <div className="overflow-x-auto rounded-xl border border-nutri-border bg-nutri-card">
           <table className="w-full min-w-[860px] border-collapse text-sm">
             <thead>
-              <tr className="bg-nutri-surface/70 text-left text-[11px] font-bold tracking-wide text-nutri-muted uppercase">
+              <tr className="bg-nutri-surface text-left text-[11px] font-bold tracking-wide text-nutri-muted uppercase">
                 <th className="px-3 py-2.5">Data</th>
                 <th className="px-3 py-2.5">Peso</th>
                 <th className="px-3 py-2.5">IMC</th>
@@ -223,7 +226,7 @@ export function AssessmentHistory({ avaliacoes }: AssessmentHistoryProps) {
                   key={avaliacao.id}
                   className="border-t border-nutri-border/70 align-top"
                 >
-                  <td className="px-3 py-2.5 font-medium whitespace-nowrap text-nutri-text">
+                  <td className="px-3 py-2.5 font-medium whitespace-nowrap tabular-nums text-nutri-text">
                     {formatDate(avaliacao.data_avaliacao)}
                   </td>
                   <td className="px-3 py-2.5 tabular-nums text-nutri-text">
@@ -256,7 +259,11 @@ export function AssessmentHistory({ avaliacoes }: AssessmentHistoryProps) {
                   </td>
                   <td className="px-3 py-2.5 tabular-nums whitespace-nowrap text-nutri-text">
                     <span className="inline-flex items-center gap-1">
-                      <Droplets className="h-3 w-3 text-nutri-muted" aria-hidden />
+                      <Droplets
+                        className="h-3 w-3 text-nutri-muted"
+                        strokeWidth={1.75}
+                        aria-hidden
+                      />
                       {formatInteger(Number(avaliacao.meta_agua_ml))} ml
                     </span>
                   </td>
@@ -266,25 +273,32 @@ export function AssessmentHistory({ avaliacoes }: AssessmentHistoryProps) {
           </table>
         </div>
 
-        {avaliacoes.some((avaliacao) => avaliacao.observacoes) && (
-          <div className="space-y-2">
-            <p className="nutri-label">Observações das consultas</p>
-            <ul className="space-y-2">
-              {avaliacoes
-                .filter((avaliacao) => avaliacao.observacoes)
-                .map((avaliacao) => (
-                  <li
-                    key={avaliacao.id}
-                    className="rounded-lg border border-nutri-border bg-nutri-bg/50 px-3 py-2 text-xs leading-relaxed text-nutri-muted"
-                  >
-                    <span className="font-semibold text-nutri-text">
-                      {formatDate(avaliacao.data_avaliacao)}:
-                    </span>{' '}
-                    {avaliacao.observacoes}
-                  </li>
-                ))}
+        {observacoes.length > 0 && (
+          <details className="group rounded-xl border border-nutri-border bg-nutri-bg">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-3.5 py-2.5 select-none transition-[transform,background-color] duration-150 nutri-spring hover:bg-nutri-surface/60 active:scale-[0.995]">
+              <span className="nutri-label tabular-nums">
+                Observações das consultas ({observacoes.length})
+              </span>
+              <ChevronDown
+                className="h-4 w-4 text-nutri-muted transition-transform duration-150 nutri-spring group-open:rotate-180"
+                strokeWidth={1.75}
+                aria-hidden
+              />
+            </summary>
+            <ul className="space-y-2 border-t border-nutri-border px-3.5 py-3">
+              {observacoes.map((avaliacao) => (
+                <li
+                  key={avaliacao.id}
+                  className="rounded-lg border border-nutri-border bg-nutri-card px-3 py-2 text-xs leading-relaxed text-nutri-muted"
+                >
+                  <span className="font-semibold tabular-nums text-nutri-text">
+                    {formatDate(avaliacao.data_avaliacao)}:
+                  </span>{' '}
+                  {avaliacao.observacoes}
+                </li>
+              ))}
             </ul>
-          </div>
+          </details>
         )}
       </CardContent>
     </Card>

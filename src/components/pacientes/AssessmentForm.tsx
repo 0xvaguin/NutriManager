@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import {
   AlertTriangle,
   CheckCircle2,
+  ChevronDown,
   ClipboardList,
   Droplets,
   Flame,
@@ -285,7 +286,7 @@ export function AssessmentPreview({
   if (!previa) {
     return (
       <div
-        className={`rounded-xl border border-dashed border-nutri-border bg-nutri-bg/60 px-4 py-6 text-center text-xs leading-relaxed text-nutri-muted ${className ?? ''}`}
+        className={`rounded-xl border border-dashed border-nutri-border bg-nutri-bg px-4 py-6 text-center text-xs leading-relaxed text-nutri-muted ${className ?? ''}`}
       >
         Informe peso e altura para visualizar IMC, TMB, GET e metas calóricas
         em tempo real.
@@ -297,13 +298,15 @@ export function AssessmentPreview({
 
   return (
     <div
-      className={`rounded-xl border border-nutri-border bg-nutri-surface/50 p-4 ${className ?? ''}`}
+      className={`rounded-xl border border-nutri-border bg-nutri-surface p-4 ${className ?? ''}`}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-xs font-bold tracking-wide text-nutri-primary uppercase">
           Prévia em tempo real
         </p>
-        <span className="text-[11px] text-nutri-muted">{idade} anos</span>
+        <span className="text-[11px] tabular-nums text-nutri-muted">
+          {idade} anos
+        </span>
       </div>
 
       <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -342,7 +345,7 @@ export function AssessmentPreview({
 
       <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-nutri-muted">
         <Badge tone="primary">
-          <Droplets className="h-3 w-3" aria-hidden />
+          <Droplets className="h-3 w-3" strokeWidth={1.75} aria-hidden />
           {formatInteger(resultado.meta_agua_ml)} ml de água
         </Badge>
         {resultado.piso_calorico_aplicado && (
@@ -368,12 +371,12 @@ function PreviewMetric({
   hint: string
 }) {
   return (
-    <div className="rounded-lg bg-white px-2.5 py-2 shadow-sm">
+    <div className="rounded-lg border border-nutri-border/70 bg-nutri-card px-2.5 py-2 shadow-xs">
       <span className="flex items-center gap-1 text-[10px] font-semibold tracking-wide text-nutri-muted uppercase">
-        <Icon className="h-3 w-3" aria-hidden />
+        <Icon className="h-3 w-3" strokeWidth={1.75} aria-hidden />
         {label}
       </span>
-      <p className="mt-0.5 text-base font-extrabold tabular-nums text-nutri-text">
+      <p className="mt-0.5 text-base font-bold tabular-nums text-nutri-text">
         {value}
       </p>
       <p className="truncate text-[10px] text-nutri-muted">{hint}</p>
@@ -383,7 +386,7 @@ function PreviewMetric({
 
 function Macro({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg bg-white/80 px-2.5 py-1.5">
+    <div className="rounded-lg border border-nutri-border/60 bg-nutri-card px-2.5 py-1.5">
       <p className="text-[10px] font-semibold tracking-wide text-nutri-muted uppercase">
         {label}
       </p>
@@ -399,19 +402,24 @@ function Macro({ label, value }: { label: string; value: string }) {
 interface AssessmentFormProps {
   paciente: ContextoPacienteCalculo & { id: string; nome: string }
   defaultFormula?: FormulaTmb
+  defaultOpen?: boolean
 }
 
 export function AssessmentForm({
   paciente,
   defaultFormula = 'mifflin_st_jeor',
+  defaultOpen = true,
 }: AssessmentFormProps) {
   const router = useRouter()
+  const [aberta, setAberta] = useState(defaultOpen)
   const [values, setValues] = useState(() =>
     criarValoresAvaliacao(defaultFormula),
   )
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [sucesso, setSucesso] = useState<string | null>(null)
+
+  const formContentId = `nova-avaliacao-conteudo-${paciente.id}`
 
   const contexto: ContextoPacienteCalculo = useMemo(
     () => ({
@@ -463,20 +471,45 @@ export function AssessmentForm({
 
   return (
     <Card>
-      <CardHeader>
-        <CardTitle>Nova avaliação antropométrica</CardTitle>
-        <p className="mt-1 text-sm text-nutri-muted">
-          Os valores de IMC, TMB, GET e macros são recalculados automaticamente.
-        </p>
+      <CardHeader className={aberta ? 'pb-0' : 'pb-5 sm:pb-6'}>
+        <button
+          type="button"
+          aria-expanded={aberta}
+          aria-controls={formContentId}
+          onClick={() => setAberta((atual) => !atual)}
+          className="group -mx-2 -my-1 flex w-[calc(100%+1rem)] items-start justify-between gap-3 rounded-xl px-2 py-1 text-left transition-[transform,background-color] duration-150 nutri-spring hover:bg-nutri-bg active:scale-[0.995]"
+        >
+          <div className="min-w-0">
+            <CardTitle>Nova avaliação antropométrica</CardTitle>
+            <p className="mt-1 text-sm text-nutri-muted">
+              Os valores de IMC, TMB, GET e macros são recalculados automaticamente.
+            </p>
+          </div>
+
+          <span className="mt-0.5 inline-flex shrink-0 items-center gap-1.5 rounded-control border border-nutri-border bg-nutri-bg px-2.5 py-1 text-xs font-semibold text-nutri-text transition-colors group-hover:border-nutri-secondary/60 group-hover:text-nutri-primary">
+            <span>{aberta ? 'Recolher' : 'Nova avaliação'}</span>
+            <ChevronDown
+              className={`h-3.5 w-3.5 text-nutri-muted transition-transform duration-150 nutri-spring ${
+                aberta ? 'rotate-180' : ''
+              }`}
+              strokeWidth={1.75}
+              aria-hidden
+            />
+          </span>
+        </button>
       </CardHeader>
-      <CardContent>
+      <CardContent id={formContentId} className={aberta ? '' : 'hidden'}>
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
           {error && (
             <div
               role="alert"
               className="flex items-start gap-2 rounded-control border border-nutri-error/25 bg-nutri-error/8 px-3.5 py-3 text-sm text-nutri-error"
             >
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+              <AlertTriangle
+                className="mt-0.5 h-4 w-4 shrink-0"
+                strokeWidth={1.75}
+                aria-hidden
+              />
               <span>{error}</span>
             </div>
           )}
@@ -486,7 +519,11 @@ export function AssessmentForm({
               role="status"
               className="flex items-start gap-2 rounded-control border border-nutri-success/25 bg-nutri-success/8 px-3.5 py-3 text-sm text-nutri-success"
             >
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+              <CheckCircle2
+                className="mt-0.5 h-4 w-4 shrink-0"
+                strokeWidth={1.75}
+                aria-hidden
+              />
               <span>{sucesso}</span>
             </div>
           )}
@@ -504,12 +541,16 @@ export function AssessmentForm({
             <Button type="submit" disabled={loading}>
               {loading ? (
                 <>
-                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+                  <Loader2
+                    className="h-4 w-4 animate-spin"
+                    strokeWidth={1.75}
+                    aria-hidden
+                  />
                   Registrando...
                 </>
               ) : (
                 <>
-                  <Save className="h-4 w-4" aria-hidden />
+                  <Save className="h-4 w-4" strokeWidth={1.75} aria-hidden />
                   Registrar avaliação
                 </>
               )}

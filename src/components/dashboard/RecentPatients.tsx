@@ -34,7 +34,7 @@ export function RecentPatients({ pacientes }: RecentPatientsProps) {
           className="inline-flex items-center gap-1 text-xs font-semibold text-nutri-primary hover:text-nutri-primary-hover"
         >
           Ver todos
-          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+          <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden />
         </Link>
       </CardHeader>
 
@@ -47,12 +47,12 @@ export function RecentPatients({ pacientes }: RecentPatientsProps) {
             action={{ href: '/pacientes/novo', label: 'Cadastrar paciente' }}
           />
         ) : (
-          <ul className="divide-y divide-nutri-border/70">
+          <ul className="space-y-1">
             {pacientes.map((paciente) => (
               <li key={paciente.id}>
                 <Link
                   href={`/pacientes/${paciente.id}`}
-                  className="group flex items-center gap-3 py-3 first:pt-0 last:pb-0"
+                  className="group -mx-2.5 flex items-center gap-3 rounded-xl px-2.5 py-2.5 transition-[background-color,transform] duration-150 nutri-spring hover:bg-nutri-bg/70 active:scale-[0.995]"
                 >
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-nutri-surface text-sm font-bold text-nutri-primary">
                     {getInitials(paciente.nome)}
@@ -67,7 +67,7 @@ export function RecentPatients({ pacientes }: RecentPatientsProps) {
                         <Badge tone="neutral">Inativo</Badge>
                       )}
                     </div>
-                    <p className="mt-0.5 truncate text-xs text-nutri-muted">
+                    <p className="mt-0.5 truncate text-xs tabular-nums text-nutri-muted">
                       {calculateAge(paciente.data_nascimento)} anos ·{' '}
                       {LABELS_OBJETIVO[paciente.objetivo]}
                     </p>
@@ -77,13 +77,13 @@ export function RecentPatients({ pacientes }: RecentPatientsProps) {
                     {paciente.ultima_avaliacao ? (
                       <>
                         <p className="inline-flex items-center gap-1 text-sm font-bold tabular-nums text-nutri-primary">
-                          <Target className="h-3.5 w-3.5" aria-hidden />
+                          <Target className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden />
                           {formatInteger(
                             paciente.ultima_avaliacao.meta_calorica_kcal,
                           )}{' '}
                           kcal
                         </p>
-                        <p className="text-[11px] text-nutri-muted">
+                        <p className="text-[11px] tabular-nums text-nutri-muted">
                           {formatNumber(paciente.ultima_avaliacao.imc)} IMC ·{' '}
                           {formatDate(paciente.ultima_avaliacao.data_avaliacao)}
                         </p>
@@ -94,7 +94,8 @@ export function RecentPatients({ pacientes }: RecentPatientsProps) {
                   </div>
 
                   <ChevronRight
-                    className="h-4 w-4 shrink-0 text-nutri-muted/50 transition-transform group-hover:translate-x-0.5 group-hover:text-nutri-primary"
+                    className="h-4 w-4 shrink-0 text-nutri-muted/50 transition-transform duration-150 nutri-spring group-hover:translate-x-0.5 group-hover:text-nutri-primary"
+                    strokeWidth={1.75}
                     aria-hidden
                   />
                 </Link>
@@ -107,7 +108,7 @@ export function RecentPatients({ pacientes }: RecentPatientsProps) {
           <div className="mt-4 flex justify-end">
             <Link href="/pacientes/novo">
               <Button size="sm">
-                <Users className="h-4 w-4" aria-hidden />
+                <Users className="h-4 w-4" strokeWidth={1.75} aria-hidden />
                 Novo paciente
               </Button>
             </Link>

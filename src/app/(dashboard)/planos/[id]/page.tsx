@@ -27,9 +27,9 @@ export default async function PlanoDetailPage({ params }: PlanoDetailPageProps) 
       <div className="space-y-5">
         <Link
           href="/planos"
-          className="inline-flex items-center gap-1 text-xs font-semibold text-nutri-muted hover:text-nutri-primary"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-nutri-muted transition-colors hover:text-nutri-primary"
         >
-          <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
+          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden />
           Voltar para planos alimentares
         </Link>
         <EnvNotice />

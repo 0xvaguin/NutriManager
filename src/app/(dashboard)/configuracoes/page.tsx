@@ -1,11 +1,9 @@
 import type { Metadata } from 'next'
-import { Settings } from 'lucide-react'
 import {
   PerfilForm,
   type PerfilFormValues,
 } from '@/components/configuracoes/PerfilForm'
 import { EnvNotice } from '@/components/layout/EnvNotice'
-import { Badge } from '@/components/ui/badge'
 import { createClient } from '@/lib/supabase/server'
 import type { PerfilNutricionistaRow } from '@/types/database'
 
@@ -67,9 +65,9 @@ export default async function ConfiguracoesPage() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="text-xl font-extrabold tracking-tight text-nutri-text">
+          <h2 className="text-xl font-bold tracking-[-0.02em] text-nutri-text">
             Perfil da nutricionista
           </h2>
           <p className="mt-1 text-sm text-nutri-muted">
@@ -77,10 +75,9 @@ export default async function ConfiguracoesPage() {
             avaliações.
           </p>
         </div>
-        <Badge tone="primary">
-          <Settings className="h-3.5 w-3.5" aria-hidden />
+        <p className="text-xs font-medium text-nutri-muted">
           {initialPerfil.instagram}
-        </Badge>
+        </p>
       </div>
 
       <PerfilForm initialPerfil={initialPerfil} />

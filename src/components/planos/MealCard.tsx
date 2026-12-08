@@ -283,9 +283,9 @@ function MealItemRow({
             title="Sugerir substituições equivalentes com IA"
           >
             {loadingAi ? (
-              <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />
+              <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={1.75} aria-hidden />
             ) : (
-              <Sparkles className="h-3.5 w-3.5" aria-hidden />
+              <Sparkles className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden />
             )}
             Substituir IA
           </Button>
@@ -295,9 +295,9 @@ function MealItemRow({
             size="icon"
             onClick={onRemove}
             aria-label={`Remover ${item.alimento_nome}`}
-            className="h-9 w-9 text-nutri-muted hover:bg-[#fee2e2] hover:text-nutri-error"
+            className="h-9 w-9 text-nutri-muted hover:bg-[#fde8e8] hover:text-nutri-error"
           >
-            <Trash2 className="h-4 w-4" />
+            <Trash2 className="h-4 w-4" strokeWidth={1.75} />
           </Button>
         </div>
       </div>
@@ -309,10 +309,10 @@ function MealItemRow({
             <span
               key={`${sub.alimento_nome}-${idx}`}
               title={sub.motivo_equivalencia || undefined}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-nutri-border bg-white px-2.5 py-1 text-[11px] text-nutri-text"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-nutri-border bg-nutri-card px-2.5 py-1 text-[11px] text-nutri-text"
             >
               <span className="font-semibold text-nutri-primary">Subst.:</span>
-              <span>
+              <span className="tabular-nums">
                 {sub.alimento_nome} ({formatNumber(sub.quantidade_g, 0)}g
                 {sub.medida_caseira ? ` · ${sub.medida_caseira}` : ''})
               </span>
@@ -320,9 +320,9 @@ function MealItemRow({
                 type="button"
                 onClick={() => removerSubstituicaoSalva(idx)}
                 aria-label={`Remover substituição ${sub.alimento_nome}`}
-                className="text-nutri-muted transition-colors hover:text-nutri-error"
+                className="text-nutri-muted transition-[transform,color] duration-150 nutri-spring hover:text-nutri-error active:scale-[0.98]"
               >
-                <X className="h-3 w-3" />
+                <X className="h-3 w-3" strokeWidth={1.75} />
               </button>
             </span>
           ))}
@@ -331,17 +331,17 @@ function MealItemRow({
 
       {/* Erro de substituição IA */}
       {aiError && (
-        <p className="mt-2 rounded-lg bg-[#fee2e2] px-3 py-1.5 text-xs text-[#991b1b]">
+        <p className="mt-2 rounded-lg bg-[#fde8e8] px-3 py-1.5 text-xs text-[#991b1b]">
           {aiError}
         </p>
       )}
 
       {/* Painel compacto com as 3 substituições sugeridas */}
       {aiSuggestions && (
-        <div className="mt-2.5 space-y-2 rounded-xl border border-nutri-ai/25 bg-[#f0fdfa] p-3">
+        <div className="mt-2.5 space-y-2 rounded-xl border border-nutri-ai/25 bg-[#e6f7f5]/60 p-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="flex items-center gap-1.5 text-xs font-bold text-nutri-ai">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden />
+              <Sparkles className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden />
               Substituições equivalentes sugeridas pela IA
             </p>
             <div className="flex items-center gap-1.5">
@@ -351,16 +351,16 @@ function MealItemRow({
                 onClick={salvarTodasSubstituicoes}
                 className="h-7 px-2 text-[11px]"
               >
-                <Plus className="h-3 w-3" aria-hidden />
+                <Plus className="h-3 w-3" strokeWidth={1.75} aria-hidden />
                 Salvar todas
               </Button>
               <button
                 type="button"
                 onClick={() => setAiSuggestions(null)}
                 aria-label="Fechar sugestões da IA"
-                className="rounded p-1 text-nutri-muted hover:bg-white hover:text-nutri-text"
+                className="rounded p-1 text-nutri-muted transition-[transform,background-color,color] duration-150 nutri-spring hover:bg-nutri-card hover:text-nutri-text active:scale-[0.98]"
               >
-                <X className="h-3.5 w-3.5" />
+                <X className="h-3.5 w-3.5" strokeWidth={1.75} />
               </button>
             </div>
           </div>
@@ -376,13 +376,13 @@ function MealItemRow({
               return (
                 <div
                   key={`${sub.alimento_nome}-${idx}`}
-                  className="flex flex-col justify-between gap-2 rounded-lg border border-nutri-border bg-white p-2.5"
+                  className="flex flex-col justify-between gap-2 rounded-lg border border-nutri-border bg-nutri-card p-2.5"
                 >
                   <div>
                     <p className="text-xs font-bold text-nutri-text">
                       {sub.alimento_nome}
                     </p>
-                    <p className="mt-0.5 text-[11px] font-semibold text-nutri-primary">
+                    <p className="mt-0.5 text-[11px] font-semibold tabular-nums text-nutri-primary">
                       {formatNumber(sub.quantidade_g, 0)}g · {sub.medida_caseira}
                     </p>
                     <p className="mt-1 text-[11px] leading-snug text-nutri-muted">
@@ -400,12 +400,12 @@ function MealItemRow({
                     >
                       {jaSalva ? (
                         <>
-                          <Check className="h-3 w-3" aria-hidden />
+                          <Check className="h-3 w-3" strokeWidth={1.75} aria-hidden />
                           Salva
                         </>
                       ) : (
                         <>
-                          <Plus className="h-3 w-3" aria-hidden />
+                          <Plus className="h-3 w-3" strokeWidth={1.75} aria-hidden />
                           Salvar opção
                         </>
                       )}
@@ -416,7 +416,7 @@ function MealItemRow({
                       onClick={() => trocarAlimentoPrincipal(sub)}
                       className="h-7 flex-1 px-2 text-[11px]"
                     >
-                      <RefreshCw className="h-3 w-3" aria-hidden />
+                      <RefreshCw className="h-3 w-3" strokeWidth={1.75} aria-hidden />
                       Trocar
                     </Button>
                   </div>
@@ -453,6 +453,7 @@ export function MealCard({
             <div className="relative flex items-center">
               <Clock
                 className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-nutri-muted"
+                strokeWidth={1.75}
                 aria-hidden
               />
               <Input
@@ -496,7 +497,7 @@ export function MealCard({
                 aria-label="Subir refeição"
                 className="h-8 w-8"
               >
-                <ArrowUp className="h-4 w-4" />
+                <ArrowUp className="h-4 w-4" strokeWidth={1.75} />
               </Button>
               <Button
                 variant="ghost"
@@ -506,16 +507,16 @@ export function MealCard({
                 aria-label="Descer refeição"
                 className="h-8 w-8"
               >
-                <ArrowDown className="h-4 w-4" />
+                <ArrowDown className="h-4 w-4" strokeWidth={1.75} />
               </Button>
               <Button
                 variant="ghost"
                 size="icon"
                 onClick={() => onRemoveMeal(refeicao.id)}
                 aria-label={`Remover refeição ${refeicao.nome}`}
-                className="h-8 w-8 text-nutri-muted hover:bg-[#fee2e2] hover:text-nutri-error"
+                className="h-8 w-8 text-nutri-muted hover:bg-[#fde8e8] hover:text-nutri-error"
               >
-                <Trash2 className="h-4 w-4" />
+                <Trash2 className="h-4 w-4" strokeWidth={1.75} />
               </Button>
             </div>
           </div>
@@ -563,7 +564,7 @@ export function MealCard({
             onClick={() => onOpenFoodModal(refeicao.id)}
             className="shrink-0"
           >
-            <Plus className="h-4 w-4" aria-hidden />
+            <Plus className="h-4 w-4" strokeWidth={1.75} aria-hidden />
             Adicionar alimento TACO
           </Button>
         </div>

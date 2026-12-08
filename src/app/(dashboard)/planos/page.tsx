@@ -89,10 +89,10 @@ export default async function PlanosPage({ searchParams }: PlanosPageProps) {
     <div className="space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-xl font-extrabold tracking-tight text-nutri-text">
+          <h2 className="text-xl font-bold tracking-[-0.02em] text-nutri-text">
             Planos alimentares
           </h2>
-          <p className="mt-1 text-sm text-nutri-muted">
+          <p className="mt-1 text-sm tabular-nums text-nutri-muted">
             {planos.length}{' '}
             {planos.length === 1 ? 'plano encontrado' : 'planos encontrados'}
             {temFiltro ? ' com os filtros atuais' : ''}.
@@ -101,7 +101,7 @@ export default async function PlanosPage({ searchParams }: PlanosPageProps) {
 
         <Link href={novoHref}>
           <Button>
-            <Plus className="h-4 w-4" aria-hidden />
+            <Plus className="h-4 w-4" strokeWidth={1.75} aria-hidden />
             Novo plano alimentar
           </Button>
         </Link>
@@ -137,6 +137,7 @@ export default async function PlanosPage({ searchParams }: PlanosPageProps) {
               <div className="relative">
                 <Search
                   className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-nutri-muted/70"
+                  strokeWidth={1.75}
                   aria-hidden
                 />
                 <Input
@@ -166,13 +167,13 @@ export default async function PlanosPage({ searchParams }: PlanosPageProps) {
 
             <div className="flex items-center gap-2">
               <Button type="submit">
-                <Filter className="h-4 w-4" aria-hidden />
+                <Filter className="h-4 w-4" strokeWidth={1.75} aria-hidden />
                 Filtrar
               </Button>
               {temFiltro && (
                 <Link href="/planos">
                   <Button type="button" variant="ghost">
-                    <X className="h-4 w-4" aria-hidden />
+                    <X className="h-4 w-4" strokeWidth={1.75} aria-hidden />
                     Limpar
                   </Button>
                 </Link>
@@ -216,7 +217,7 @@ export default async function PlanosPage({ searchParams }: PlanosPageProps) {
                     <Badge tone={statusInfo.tone}>{statusInfo.label}</Badge>
                     {plano.gerado_por_ia && (
                       <Badge tone="ai">
-                        <Sparkles className="h-3 w-3" aria-hidden />
+                        <Sparkles className="h-3 w-3" strokeWidth={1.75} aria-hidden />
                         IA
                       </Badge>
                     )}
@@ -243,9 +244,9 @@ export default async function PlanosPage({ searchParams }: PlanosPageProps) {
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-nutri-muted">
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs tabular-nums text-nutri-muted">
                     <span className="inline-flex items-center gap-1">
-                      <Calendar className="h-3.5 w-3.5" aria-hidden />
+                      <Calendar className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden />
                       Início: {formatDate(plano.data_inicio)}
                     </span>
                     <span>Atualizado: {formatDate(plano.updated_at)}</span>
@@ -255,13 +256,13 @@ export default async function PlanosPage({ searchParams }: PlanosPageProps) {
                 <CardFooter className="justify-between gap-2 pt-4">
                   <Link href={`/planos/${plano.id}`} className="flex-1">
                     <Button size="sm" className="w-full">
-                      <FileText className="h-3.5 w-3.5" aria-hidden />
+                      <FileText className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden />
                       Abrir montador
                     </Button>
                   </Link>
                   <Link href={`/planos/${plano.id}/imprimir`}>
                     <Button size="sm" variant="outline">
-                      <Printer className="h-3.5 w-3.5" aria-hidden />
+                      <Printer className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden />
                       Imprimir
                     </Button>
                   </Link>

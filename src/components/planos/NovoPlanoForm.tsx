@@ -184,7 +184,7 @@ export function NovoPlanoForm({
           role="alert"
           className="flex items-start gap-2.5 rounded-card border border-nutri-error/25 bg-nutri-error/8 px-4 py-3 text-sm text-nutri-error"
         >
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden />
           <span>{error}</span>
         </div>
       )}
@@ -251,6 +251,7 @@ export function NovoPlanoForm({
                 type="date"
                 value={dataInicio}
                 onChange={(e) => setDataInicio(e.target.value)}
+                className="tabular-nums"
               />
             </div>
 
@@ -261,6 +262,7 @@ export function NovoPlanoForm({
                 type="date"
                 value={dataFim}
                 onChange={(e) => setDataFim(e.target.value)}
+                className="tabular-nums"
               />
             </div>
           </div>
@@ -281,6 +283,7 @@ export function NovoPlanoForm({
               step={1}
               value={metaCalorica}
               onChange={(e) => setMetaCalorica(e.target.value)}
+              className="tabular-nums"
               required
             />
           </div>
@@ -294,6 +297,7 @@ export function NovoPlanoForm({
               step={0.1}
               value={metaProteina}
               onChange={(e) => setMetaProteina(e.target.value)}
+              className="tabular-nums"
               required
             />
           </div>
@@ -307,6 +311,7 @@ export function NovoPlanoForm({
               step={0.1}
               value={metaCarboidrato}
               onChange={(e) => setMetaCarboidrato(e.target.value)}
+              className="tabular-nums"
               required
             />
           </div>
@@ -320,6 +325,7 @@ export function NovoPlanoForm({
               step={0.1}
               value={metaGordura}
               onChange={(e) => setMetaGordura(e.target.value)}
+              className="tabular-nums"
               required
             />
           </div>
@@ -333,6 +339,7 @@ export function NovoPlanoForm({
               step={0.1}
               value={metaFibra}
               onChange={(e) => setMetaFibra(e.target.value)}
+              className="tabular-nums"
               required
             />
           </div>
@@ -358,9 +365,9 @@ export function NovoPlanoForm({
       <div className="flex justify-end">
         <Button type="submit" disabled={loading}>
           {loading ? (
-            <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+            <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.75} aria-hidden />
           ) : (
-            <Save className="h-4 w-4" aria-hidden />
+            <Save className="h-4 w-4" strokeWidth={1.75} aria-hidden />
           )}
           {loading ? 'Criando plano...' : 'Criar plano e abrir montador'}
         </Button>

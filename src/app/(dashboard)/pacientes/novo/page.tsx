@@ -39,12 +39,12 @@ export default async function NovoPacientePage() {
         <div>
           <Link
             href="/pacientes"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-nutri-muted hover:text-nutri-primary"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-nutri-muted transition-[transform,color] duration-150 nutri-spring hover:text-nutri-primary active:scale-[0.98]"
           >
-            <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
+            <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden />
             Voltar para pacientes
           </Link>
-          <h2 className="mt-2 text-xl font-extrabold tracking-tight text-nutri-text">
+          <h2 className="mt-2 text-xl font-bold tracking-[-0.02em] text-nutri-text sm:text-2xl">
             Cadastrar novo paciente
           </h2>
           <p className="mt-1 text-sm text-nutri-muted">
@@ -55,7 +55,7 @@ export default async function NovoPacientePage() {
 
         <Link href="/pacientes">
           <Button variant="outline">
-            <ArrowLeft className="h-4 w-4" aria-hidden />
+            <ArrowLeft className="h-4 w-4" strokeWidth={1.75} aria-hidden />
             Cancelar
           </Button>
         </Link>

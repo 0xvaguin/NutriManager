@@ -2,40 +2,41 @@
 
 /* =========================================================
    DESIGN TOKENS — @nutri.sabrinasander
-   Estética clínica contemporânea: leve, acolhedora e legível.
+   Estética clínica editorial + Apple HIG: clareza, profundidade
+   por material e hierarquia tipográfica precisa.
    ========================================================= */
 @theme {
   --font-sans: var(--font-plus-jakarta), 'Plus Jakarta Sans', ui-sans-serif, system-ui,
     -apple-system, 'Segoe UI', sans-serif;
 
-  /* Marca */
-  --color-nutri-primary: #2d6a4f;
-  --color-nutri-primary-hover: #1b4332;
-  --color-nutri-secondary: #52b788;
-  --color-nutri-surface: #edf6f0;
+  /* Marca clínica */
+  --color-nutri-primary: #23533d;
+  --color-nutri-primary-hover: #193d2d;
+  --color-nutri-secondary: #3d8b66;
+  --color-nutri-surface: #eef3ef;
 
-  /* Superfícies */
-  --color-nutri-bg: #f8faf9;
+  /* Superfícies opacas de conteúdo */
+  --color-nutri-bg: #f7f8f6;
   --color-nutri-card: #ffffff;
-  --color-nutri-border: #e5ece8;
+  --color-nutri-border: #e2e7e3;
 
-  /* Texto */
-  --color-nutri-text: #112a1f;
-  --color-nutri-muted: #52665d;
+  /* Texto de alto contraste */
+  --color-nutri-text: #111d17;
+  --color-nutri-muted: #53635b;
 
-  /* Semânticas */
-  --color-nutri-success: #16a34a;
-  --color-nutri-alert: #d97706;
-  --color-nutri-error: #dc2626;
+  /* Semânticas clínicas */
+  --color-nutri-success: #15803d;
+  --color-nutri-alert: #b45309;
+  --color-nutri-error: #b91c1c;
   --color-nutri-ai: #0f766e;
 
   /* Raios */
-  --radius-card: 1rem;
-  --radius-control: 0.75rem;
+  --radius-card: 0.9375rem;
+  --radius-control: 0.6875rem;
 
-  /* Sombras */
-  --shadow-card: 0 1px 2px rgba(17, 42, 31, 0.04), 0 8px 24px -12px rgba(17, 42, 31, 0.12);
-  --shadow-float: 0 24px 60px -24px rgba(17, 42, 31, 0.28);
+  /* Sombras neutras (sem halo colorido) */
+  --shadow-card: 0 1px 2px rgba(17, 29, 23, 0.04), 0 6px 18px -10px rgba(17, 29, 23, 0.08);
+  --shadow-float: 0 18px 44px -16px rgba(17, 29, 23, 0.22), 0 2px 6px rgba(17, 29, 23, 0.06);
 }
 
 @layer base {
@@ -46,10 +47,16 @@
 
   body {
     @apply bg-nutri-bg text-nutri-text antialiased;
+    letter-spacing: 0;
+  }
+
+  h1,
+  h2 {
+    letter-spacing: -0.02em;
   }
 
   ::selection {
-    background-color: color-mix(in srgb, var(--color-nutri-secondary) 35%, transparent);
+    background-color: color-mix(in srgb, var(--color-nutri-secondary) 26%, transparent);
     color: var(--color-nutri-text);
   }
 
@@ -58,7 +65,7 @@
     outline-offset: 2px;
   }
 
-  /* Números tabulares em tabelas nutricionais e KPIs. */
+  /* Números tabulares em tabelas, KPIs e valores clínicos. */
   table,
   .tabular-nums {
     font-variant-numeric: tabular-nums;
@@ -71,7 +78,57 @@
   }
 
   .nutri-label {
-    @apply text-xs font-semibold tracking-wide text-nutri-muted uppercase;
+    @apply text-[11px] font-semibold tracking-[0.04em] text-nutri-muted uppercase;
+  }
+
+  .nutri-heading {
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+
+  /* Materiais translúcidos exclusivos para navegação flutuante e barra sticky */
+  .nutri-glass-chrome {
+    background-color: rgba(247, 248, 246, 0.78);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  }
+
+  .nutri-glass-sidebar {
+    background-color: rgba(238, 243, 239, 0.82);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    backdrop-filter: blur(22px) saturate(180%);
+    box-shadow: inset -1px 0 0 rgba(17, 29, 23, 0.06);
+  }
+
+  .nutri-glass-bar {
+    background-color: rgba(255, 255, 255, 0.84);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.85),
+      0 8px 24px -12px rgba(17, 29, 23, 0.14);
+  }
+
+  /* Efeito suave na borda inferior de barras flutuantes ao rolar conteúdo */
+  .nutri-scroll-edge {
+    position: relative;
+  }
+
+  .nutri-scroll-edge::after {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    bottom: -14px;
+    left: 0;
+    height: 14px;
+    background: linear-gradient(to bottom, rgba(247, 248, 246, 0.85), transparent);
+  }
+
+  /* Transição criticamente amortecida (sem bounce artificial) */
+  .nutri-spring {
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
 
@@ -83,6 +140,49 @@
   .scrollbar-thin {
     scrollbar-width: thin;
     scrollbar-color: var(--color-nutri-border) transparent;
+  }
+}
+
+/* =========================================================
+   ACESSIBILIDADE — movimento e transparência reduzidos
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 120ms !important;
+  }
+
+  .active\:scale-\[0\.98\]:active,
+  .active\:scale-\[0\.99\]:active,
+  .active\:scale-\[0\.995\]:active {
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .nutri-glass-chrome {
+    background-color: #f7f8f6 !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .nutri-glass-sidebar {
+    background-color: #eef3ef !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .nutri-glass-bar {
+    background-color: #ffffff !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
   }
 }
 
@@ -99,6 +199,14 @@
   body {
     background: #ffffff !important;
     color: #000000 !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
   }
 
   .no-print,

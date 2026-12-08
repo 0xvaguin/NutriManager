@@ -88,6 +88,7 @@ export function LoginForm({ redirectTo }: LoginFormProps) {
         <div className="relative">
           <Mail
             className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-nutri-muted/70"
+            strokeWidth={1.75}
             aria-hidden
           />
           <Input
@@ -116,6 +117,7 @@ export function LoginForm({ redirectTo }: LoginFormProps) {
         <div className="relative">
           <Lock
             className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-nutri-muted/70"
+            strokeWidth={1.75}
             aria-hidden
           />
           <Input
@@ -136,13 +138,13 @@ export function LoginForm({ redirectTo }: LoginFormProps) {
       <Button type="submit" size="lg" className="w-full" disabled={loading}>
         {loading ? (
           <>
-            <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+            <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.75} aria-hidden />
             Entrando...
           </>
         ) : (
           <>
             Entrar na plataforma
-            <ArrowRight className="h-4 w-4" aria-hidden />
+            <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden />
           </>
         )}
       </Button>

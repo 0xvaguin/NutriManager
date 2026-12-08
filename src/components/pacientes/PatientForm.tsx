@@ -179,16 +179,20 @@ export function PatientForm({
           role="alert"
           className="flex items-start gap-2 rounded-control border border-nutri-error/25 bg-nutri-error/8 px-3.5 py-3 text-sm text-nutri-error"
         >
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+          <AlertTriangle
+            className="mt-0.5 h-4 w-4 shrink-0"
+            strokeWidth={1.75}
+            aria-hidden
+          />
           <span>{error}</span>
         </div>
       )}
 
       <Card>
-        <CardContent className="space-y-6">
+        <CardContent className="space-y-8">
           <section className="space-y-4">
             <div>
-              <h3 className="text-sm font-bold text-nutri-text">
+              <h3 className="text-sm font-bold tracking-[-0.01em] text-nutri-text">
                 Dados pessoais
               </h3>
               <p className="mt-0.5 text-xs text-nutri-muted">
@@ -265,11 +269,9 @@ export function PatientForm({
             </div>
           </section>
 
-          <div className="h-px bg-nutri-border" aria-hidden />
-
           <section className="space-y-4">
             <div>
-              <h3 className="text-sm font-bold text-nutri-text">
+              <h3 className="text-sm font-bold tracking-[-0.01em] text-nutri-text">
                 Objetivo clínico
               </h3>
               <p className="mt-0.5 text-xs text-nutri-muted">
@@ -335,11 +337,9 @@ export function PatientForm({
             </div>
           </section>
 
-          <div className="h-px bg-nutri-border" aria-hidden />
-
           <section className="space-y-4">
             <div>
-              <h3 className="text-sm font-bold text-nutri-text">
+              <h3 className="text-sm font-bold tracking-[-0.01em] text-nutri-text">
                 Restrições e alergias
               </h3>
               <p className="mt-0.5 text-xs text-nutri-muted">
@@ -404,7 +404,7 @@ export function PatientForm({
       {mode === 'create' && (
         <Card>
           <CardContent className="space-y-4">
-            <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-nutri-border bg-nutri-bg/60 px-4 py-3">
+            <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-nutri-border bg-nutri-bg px-4 py-3 transition-[transform,border-color,background-color] duration-150 nutri-spring hover:border-nutri-secondary/60 active:scale-[0.995]">
               <input
                 type="checkbox"
                 checked={incluirAvaliacao}
@@ -414,7 +414,11 @@ export function PatientForm({
               />
               <span>
                 <span className="flex items-center gap-2 text-sm font-semibold text-nutri-text">
-                  <ClipboardList className="h-4 w-4 text-nutri-primary" aria-hidden />
+                  <ClipboardList
+                    className="h-4 w-4 text-nutri-primary"
+                    strokeWidth={1.75}
+                    aria-hidden
+                  />
                   Registrar avaliação inicial
                 </span>
                 <span className="mt-0.5 block text-xs leading-relaxed text-nutri-muted">
@@ -452,7 +456,7 @@ export function PatientForm({
           }
         >
           <Button type="button" variant="ghost" disabled={loading}>
-            <ArrowLeft className="h-4 w-4" aria-hidden />
+            <ArrowLeft className="h-4 w-4" strokeWidth={1.75} aria-hidden />
             Cancelar
           </Button>
         </Link>
@@ -460,12 +464,12 @@ export function PatientForm({
         <Button type="submit" disabled={loading}>
           {loading ? (
             <>
-              <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+              <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.75} aria-hidden />
               Salvando...
             </>
           ) : (
             <>
-              <Save className="h-4 w-4" aria-hidden />
+              <Save className="h-4 w-4" strokeWidth={1.75} aria-hidden />
               {mode === 'create' ? 'Cadastrar paciente' : 'Salvar alterações'}
             </>
           )}

@@ -6,13 +6,13 @@ export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon'
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-nutri-primary text-white shadow-sm hover:bg-nutri-primary-hover active:translate-y-px',
+    'bg-nutri-primary text-white shadow-xs hover:bg-nutri-primary-hover',
   secondary:
-    'bg-nutri-surface text-nutri-primary hover:bg-[#dcefe3] active:translate-y-px',
+    'bg-nutri-surface text-nutri-primary hover:bg-[#e1ebe3]',
   outline:
-    'border border-nutri-border bg-white text-nutri-text hover:border-nutri-secondary hover:text-nutri-primary',
+    'border border-nutri-border bg-nutri-card text-nutri-text hover:border-nutri-secondary/70 hover:text-nutri-primary',
   ghost: 'text-nutri-muted hover:bg-nutri-surface hover:text-nutri-primary',
-  danger: 'bg-nutri-error text-white hover:bg-[#b91c1c] active:translate-y-px',
+  danger: 'bg-nutri-error text-white hover:bg-[#991b1b]',
 }
 
 const sizeClasses: Record<ButtonSize, string> = {
@@ -38,8 +38,9 @@ export function Button({
     <button
       type={type}
       className={cn(
-        'inline-flex select-none items-center justify-center rounded-control font-semibold transition-colors duration-150',
-        'disabled:pointer-events-none disabled:opacity-55',
+        'inline-flex select-none items-center justify-center rounded-control font-semibold',
+        'transition-[transform,background-color,border-color,color,box-shadow] duration-150 nutri-spring',
+        'active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50',
         variantClasses[variant],
         sizeClasses[size],
         className,

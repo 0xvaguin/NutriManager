@@ -69,7 +69,7 @@ export function ExportActions({
 
   return (
     <div className="flex flex-wrap items-center gap-2.5">
-      <label className="inline-flex cursor-pointer items-center gap-2 rounded-control border border-nutri-border bg-white px-3 py-2 text-xs font-semibold text-nutri-text select-none">
+      <label className="inline-flex cursor-pointer items-center gap-2 rounded-control border border-nutri-border bg-nutri-card px-3 py-2 text-xs font-semibold text-nutri-text select-none transition-[transform,border-color] duration-150 nutri-spring hover:border-nutri-secondary/70 active:scale-[0.98]">
         <input
           type="checkbox"
           checked={ocultarCalorias}
@@ -80,7 +80,7 @@ export function ExportActions({
       </label>
 
       <Button variant="outline" size="sm" onClick={handleDownloadPdf}>
-        <FileDown className="h-4 w-4" aria-hidden />
+        <FileDown className="h-4 w-4" strokeWidth={1.75} aria-hidden />
         Baixar PDF
       </Button>
 
@@ -88,20 +88,20 @@ export function ExportActions({
         href={imprimirHref}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex h-9 items-center justify-center gap-1.5 rounded-control border border-nutri-border bg-white px-3 text-sm font-semibold text-nutri-text transition-colors hover:border-nutri-secondary hover:text-nutri-primary"
+        className="inline-flex h-9 items-center justify-center gap-1.5 rounded-control border border-nutri-border bg-nutri-card px-3 text-sm font-semibold text-nutri-text transition-[transform,border-color,color] duration-150 nutri-spring hover:border-nutri-secondary hover:text-nutri-primary active:scale-[0.98]"
       >
-        <Printer className="h-4 w-4" aria-hidden />
+        <Printer className="h-4 w-4" strokeWidth={1.75} aria-hidden />
         Imprimir A4
       </a>
 
       <Button variant="secondary" size="sm" onClick={handleWhatsApp}>
-        <MessageCircle className="h-4 w-4" aria-hidden />
+        <MessageCircle className="h-4 w-4" strokeWidth={1.75} aria-hidden />
         WhatsApp
       </Button>
 
       {whatsappFeedback && (
-        <span className="inline-flex items-center gap-1 rounded-full bg-[#dcfce7] px-2.5 py-1 text-xs font-semibold text-[#15803d]">
-          <Check className="h-3.5 w-3.5" aria-hidden />
+        <span className="inline-flex items-center gap-1 rounded-full bg-[#e7f6ec] px-2.5 py-1 text-xs font-semibold text-[#15803d]">
+          <Check className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden />
           {whatsappFeedback}
         </span>
       )}

@@ -78,9 +78,9 @@ export default async function PacientePage({ params }: PacientePageProps) {
       <div className="space-y-5">
         <Link
           href="/pacientes"
-          className="inline-flex items-center gap-1 text-xs font-semibold text-nutri-muted hover:text-nutri-primary"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-nutri-muted transition-[transform,color] duration-150 nutri-spring hover:text-nutri-primary active:scale-[0.98]"
         >
-          <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
+          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden />
           Voltar para pacientes
         </Link>
         <EnvNotice />
@@ -102,9 +102,9 @@ export default async function PacientePage({ params }: PacientePageProps) {
     <div className="space-y-5">
       <Link
         href="/pacientes"
-        className="inline-flex items-center gap-1 text-xs font-semibold text-nutri-muted hover:text-nutri-primary"
+        className="inline-flex items-center gap-1 text-xs font-semibold text-nutri-muted transition-[transform,color] duration-150 nutri-spring hover:text-nutri-primary active:scale-[0.98]"
       >
-        <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
+        <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden />
         Voltar para pacientes
       </Link>
 
@@ -113,12 +113,12 @@ export default async function PacientePage({ params }: PacientePageProps) {
         <CardContent className="flex flex-col gap-4 p-5 sm:p-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div className="flex items-start gap-3">
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-nutri-surface text-lg font-extrabold text-nutri-primary">
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-nutri-surface text-lg font-bold text-nutri-primary">
                 {getInitials(paciente.nome)}
               </span>
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-xl font-extrabold tracking-tight text-nutri-text">
+                  <h2 className="text-xl font-bold tracking-[-0.02em] text-nutri-text sm:text-2xl">
                     {paciente.nome}
                   </h2>
                   <Badge
@@ -130,7 +130,7 @@ export default async function PacientePage({ params }: PacientePageProps) {
                     {LABELS_OBJETIVO[paciente.objetivo]}
                   </Badge>
                 </div>
-                <p className="mt-1 text-sm text-nutri-muted">
+                <p className="mt-1 text-sm tabular-nums text-nutri-muted">
                   {calculateAge(paciente.data_nascimento)} anos ·{' '}
                   {LABELS_ATIVIDADE[paciente.nivel_atividade]} · Nascimento em{' '}
                   {formatDate(paciente.data_nascimento)}
@@ -138,24 +138,40 @@ export default async function PacientePage({ params }: PacientePageProps) {
                 <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-nutri-muted">
                   {paciente.email && (
                     <span className="inline-flex items-center gap-1">
-                      <Mail className="h-3.5 w-3.5" aria-hidden />
+                      <Mail className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden />
                       {paciente.email}
                     </span>
                   )}
                   {paciente.telefone && (
-                    <span className="inline-flex items-center gap-1">
-                      <Phone className="h-3.5 w-3.5" aria-hidden />
+                    <span className="inline-flex items-center gap-1 tabular-nums">
+                      <Phone className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden />
                       {paciente.telefone}
                     </span>
                   )}
                 </div>
+
+                {(paciente.alergias.length > 0 ||
+                  paciente.restricoes_alimentares.length > 0) && (
+                  <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                    {paciente.alergias.map((item) => (
+                      <Badge key={`header-alergia-${item}`} tone="error">
+                        Alergia: {item}
+                      </Badge>
+                    ))}
+                    {paciente.restricoes_alimentares.map((item) => (
+                      <Badge key={`header-restricao-${item}`} tone="alert">
+                        Restrição: {item}
+                      </Badge>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
 
             <div className="flex shrink-0 flex-wrap items-start gap-2">
               <Link href={`/pacientes/${paciente.id}/editar`}>
                 <Button variant="outline" size="sm">
-                  <Pencil className="h-4 w-4" aria-hidden />
+                  <Pencil className="h-4 w-4" strokeWidth={1.75} aria-hidden />
                   Editar
                 </Button>
               </Link>
@@ -209,6 +225,7 @@ export default async function PacientePage({ params }: PacientePageProps) {
               objetivo: paciente.objetivo,
               nivel_atividade: paciente.nivel_atividade,
             }}
+            defaultOpen={avaliacoes.length === 0}
           />
 
           <AssessmentHistory avaliacoes={avaliacoes} />
@@ -219,7 +236,11 @@ export default async function PacientePage({ params }: PacientePageProps) {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <User className="h-4 w-4 text-nutri-primary" aria-hidden />
+                <User
+                  className="h-4 w-4 text-nutri-primary"
+                  strokeWidth={1.75}
+                  aria-hidden
+                />
                 Dados clínicos
               </CardTitle>
             </CardHeader>
@@ -295,20 +316,21 @@ export default async function PacientePage({ params }: PacientePageProps) {
               <CardTitle className="flex items-center gap-2">
                 <UtensilsCrossed
                   className="h-4 w-4 text-nutri-primary"
+                  strokeWidth={1.75}
                   aria-hidden
                 />
                 Planos alimentares
               </CardTitle>
               <Link href={`/planos/novo?paciente=${paciente.id}`}>
                 <Button size="sm" variant="secondary">
-                  <Plus className="h-3.5 w-3.5" aria-hidden />
+                  <Plus className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden />
                   Novo
                 </Button>
               </Link>
             </CardHeader>
             <CardContent>
               {planos.length === 0 ? (
-                <p className="rounded-xl border border-dashed border-nutri-border bg-nutri-bg/60 px-3 py-6 text-center text-xs leading-relaxed text-nutri-muted">
+                <p className="rounded-xl border border-dashed border-nutri-border bg-nutri-bg px-3 py-6 text-center text-xs leading-relaxed text-nutri-muted">
                   Nenhum plano alimentar criado para este paciente.
                 </p>
               ) : (
@@ -317,19 +339,19 @@ export default async function PacientePage({ params }: PacientePageProps) {
                     <li key={plano.id}>
                       <Link
                         href={`/planos/${plano.id}`}
-                        className="flex items-start justify-between gap-2 rounded-xl border border-nutri-border px-3 py-2.5 transition-colors hover:border-nutri-secondary hover:bg-nutri-bg/60"
+                        className="flex items-start justify-between gap-2 rounded-xl border border-nutri-border bg-nutri-card px-3 py-2.5 transition-[transform,border-color,background-color] duration-150 nutri-spring hover:border-nutri-secondary hover:bg-nutri-bg active:scale-[0.995]"
                       >
                         <span className="min-w-0">
                           <span className="block truncate text-sm font-semibold text-nutri-text">
                             {plano.titulo}
                           </span>
-                          <span className="mt-0.5 block text-[11px] text-nutri-muted">
+                          <span className="mt-0.5 block text-[11px] tabular-nums text-nutri-muted">
                             Meta {formatInteger(Number(plano.meta_calorica_kcal))} kcal
                             · Total{' '}
                             {formatInteger(Number(plano.total_calorias_kcal))} kcal
                           </span>
-                          <span className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-nutri-muted">
-                            <CalendarDays className="h-3 w-3" aria-hidden />
+                          <span className="mt-0.5 inline-flex items-center gap-1 text-[11px] tabular-nums text-nutri-muted">
+                            <CalendarDays className="h-3 w-3" strokeWidth={1.75} aria-hidden />
                             {formatDate(plano.data_inicio ?? plano.created_at)}
                           </span>
                         </span>
@@ -361,15 +383,15 @@ function ResumoMetrica({
   hint: string
 }) {
   return (
-    <div className="rounded-xl border border-nutri-border bg-nutri-bg/50 px-3 py-2.5">
+    <div className="rounded-xl border border-nutri-border bg-nutri-bg px-3 py-2.5">
       <p className="flex items-center gap-1 text-[10px] font-bold tracking-wide text-nutri-muted uppercase">
-        <Icon className="h-3 w-3" aria-hidden />
+        <Icon className="h-3 w-3" strokeWidth={1.75} aria-hidden />
         {label}
       </p>
-      <p className="mt-0.5 text-base font-extrabold tabular-nums text-nutri-text">
+      <p className="mt-0.5 text-base font-bold tabular-nums text-nutri-text">
         {value}
       </p>
-      <p className="truncate text-[11px] text-nutri-muted">{hint}</p>
+      <p className="truncate text-[11px] tabular-nums text-nutri-muted">{hint}</p>
     </div>
   )
 }

@@ -141,6 +141,7 @@ export function PerfilForm({ initialPerfil }: PerfilFormProps) {
                 value={crn}
                 onChange={(e) => setCrn(e.target.value)}
                 placeholder="CRN-X 00000"
+                className="tabular-nums"
                 required
                 minLength={2}
               />
@@ -168,6 +169,7 @@ export function PerfilForm({ initialPerfil }: PerfilFormProps) {
                 value={telefoneWhatsapp}
                 onChange={(e) => setTelefoneWhatsapp(e.target.value)}
                 placeholder="(11) 99999-9999"
+                className="tabular-nums"
               />
             </div>
 
@@ -215,14 +217,14 @@ export function PerfilForm({ initialPerfil }: PerfilFormProps) {
               role="status"
               className="flex items-center gap-2 rounded-control border border-nutri-secondary/30 bg-[#dcfce7] px-4 py-3 text-sm font-medium text-[#15803d]"
             >
-              <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden />
+              <CheckCircle2 className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden />
               <span>{sucesso}</span>
             </div>
           )}
 
           <div className="flex justify-end pt-2">
             <Button type="submit" disabled={saving}>
-              <Save className="h-4 w-4" aria-hidden />
+              <Save className="h-4 w-4" strokeWidth={1.75} aria-hidden />
               {saving ? 'Salvando...' : 'Salvar configurações'}
             </Button>
           </div>

@@ -4,10 +4,8 @@ import {
   ArrowUpRight,
   Calculator,
   Plus,
-  Sparkles,
   UtensilsCrossed,
 } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { KpiCards } from '@/components/dashboard/KpiCards'
@@ -82,21 +80,16 @@ export default async function DashboardPage() {
   return (
     <div className="space-y-6">
       {/* Boas-vindas */}
-      <section className="relative overflow-hidden rounded-card border border-nutri-border bg-nutri-primary px-5 py-6 text-white shadow-card sm:px-7 sm:py-7">
-        <div
-          aria-hidden
-          className="absolute -top-20 -right-10 h-64 w-64 rounded-full bg-nutri-secondary/25 blur-3xl"
-        />
-        <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+      <section className="rounded-card border border-nutri-border bg-nutri-primary px-5 py-6 text-white shadow-card sm:px-7 sm:py-7">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-2xl">
-            <Badge tone="ai" className="bg-white/12 text-white ring-1 ring-white/15">
-              <Sparkles className="h-3 w-3" aria-hidden />
+            <p className="text-[11px] font-semibold tracking-[0.08em] text-white/70 uppercase">
               Painel clínico
-            </Badge>
-            <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-balance sm:text-3xl">
+            </p>
+            <h2 className="mt-2 text-2xl font-bold tracking-[-0.02em] text-balance sm:text-3xl">
               Pronta para cuidar de quem confia em você.
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-white/70">
+            <p className="mt-2 text-sm leading-relaxed text-white/75">
               Comece cadastrando um paciente ou retome um plano alimentar em
               andamento. Todos os cálculos seguem as diretrizes clínicas
               configuradas.
@@ -106,11 +99,11 @@ export default async function DashboardPage() {
           <div className="flex shrink-0 flex-col gap-2 sm:items-end">
             <Link href="/pacientes/novo">
               <Button className="w-full bg-white text-nutri-primary hover:bg-nutri-surface sm:w-auto">
-                <Plus className="h-4 w-4" aria-hidden />
+                <Plus className="h-4 w-4" strokeWidth={1.75} aria-hidden />
                 Novo paciente
               </Button>
             </Link>
-            <span className="text-center text-[11px] text-white/60 sm:text-right">
+            <span className="text-center text-[11px] font-medium text-white/65 sm:text-right">
               {nutriHandle}
             </span>
           </div>
@@ -147,10 +140,10 @@ export default async function DashboardPage() {
               <Link
                 key={atalho.href}
                 href={atalho.href}
-                className="group flex items-start gap-3 rounded-xl border border-transparent px-3 py-3 transition-colors hover:border-nutri-border hover:bg-nutri-bg"
+                className="group flex items-start gap-3 rounded-xl border border-transparent px-3 py-3 transition-[background-color,border-color,transform] duration-150 nutri-spring hover:border-nutri-border hover:bg-nutri-bg active:scale-[0.995]"
               >
                 <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-nutri-surface text-nutri-primary">
-                  <atalho.icon className="h-[18px] w-[18px]" aria-hidden />
+                  <atalho.icon className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden />
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center justify-between gap-2">
@@ -158,7 +151,8 @@ export default async function DashboardPage() {
                       {atalho.titulo}
                     </span>
                     <ArrowUpRight
-                      className="h-4 w-4 shrink-0 text-nutri-muted/50 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-nutri-primary"
+                      className="h-4 w-4 shrink-0 text-nutri-muted/50 transition-transform duration-150 nutri-spring group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-nutri-primary"
+                      strokeWidth={1.75}
                       aria-hidden
                     />
                   </span>

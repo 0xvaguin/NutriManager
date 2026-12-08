@@ -2,44 +2,44 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Calculator, Menu, Plus, Sparkles } from 'lucide-react'
+import { Calculator, Menu, Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 const PAGE_TITLES: Array<{ match: string; title: string; subtitle: string }> = [
   {
     match: '/dashboard',
     title: 'Visão geral',
-    subtitle: 'Resumo do seu consultório em tempo real.',
+    subtitle: 'Resumo do consultório e atendimentos recentes.',
   },
   {
     match: '/pacientes/novo',
     title: 'Novo paciente',
-    subtitle: 'Cadastre o paciente e registre a primeira avaliação.',
+    subtitle: 'Cadastro clínico e primeira avaliação antropométrica.',
   },
   {
     match: '/pacientes',
     title: 'Pacientes',
-    subtitle: 'Acompanhe prontuários, avaliações e planos.',
+    subtitle: 'Prontuários, avaliações e planos vinculados.',
   },
   {
     match: '/planos/novo',
     title: 'Novo plano alimentar',
-    subtitle: 'Selecione o paciente e a avaliação base.',
+    subtitle: 'Defina paciente, vigência e metas nutricionais.',
   },
   {
     match: '/planos',
     title: 'Planos alimentares',
-    subtitle: 'Monte, ajuste e entregue planos personalizados.',
+    subtitle: 'Montagem com Tabela TACO, IA e exportação.',
   },
   {
     match: '/calculadora',
-    title: 'Calculadora clínica',
-    subtitle: 'Compare Mifflin-St Jeor e Harris-Benedict.',
+    title: 'Calculadora',
+    subtitle: 'Mifflin-St Jeor, Harris-Benedict e conversão TACO.',
   },
   {
     match: '/configuracoes',
     title: 'Configurações',
-    subtitle: 'Dados profissionais, CRN e identidade.',
+    subtitle: 'Identidade profissional, CRN e fórmula padrão.',
   },
 ]
 
@@ -82,19 +82,19 @@ export function Header({ onOpenMenu }: HeaderProps) {
   const { title, subtitle } = resolveTitle(pathname)
 
   return (
-    <header className="sticky top-0 z-30 border-b border-nutri-border bg-nutri-bg/85 backdrop-blur-md">
-      <div className="flex items-center gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
+    <header className="nutri-glass-chrome nutri-scroll-edge sticky top-0 z-30 border-b border-nutri-border/70">
+      <div className="mx-auto flex w-full max-w-7xl items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
         <button
           type="button"
           onClick={onOpenMenu}
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-control border border-nutri-border bg-white text-nutri-text transition-colors hover:border-nutri-secondary lg:hidden"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-control border border-nutri-border bg-nutri-card text-nutri-text transition-[transform,border-color] duration-150 nutri-spring hover:border-nutri-secondary active:scale-[0.98] lg:hidden"
           aria-label="Abrir menu"
         >
-          <Menu className="h-5 w-5" />
+          <Menu className="h-5 w-5" strokeWidth={1.75} />
         </button>
 
         <div className="min-w-0 flex-1">
-          <h1 className="truncate text-lg font-extrabold tracking-tight text-nutri-text sm:text-xl">
+          <h1 className="truncate text-lg font-bold tracking-[-0.02em] text-nutri-text sm:text-xl">
             {title}
           </h1>
           <p className="hidden truncate text-xs text-nutri-muted sm:block">{subtitle}</p>
@@ -103,26 +103,19 @@ export function Header({ onOpenMenu }: HeaderProps) {
         <div className="flex shrink-0 items-center gap-2">
           <Link href="/calculadora" className="hidden sm:block">
             <Button variant="ghost" size="sm" className="gap-2">
-              <Calculator className="h-4 w-4" aria-hidden />
+              <Calculator className="h-4 w-4" strokeWidth={1.75} aria-hidden />
               Calculadora
             </Button>
           </Link>
 
           <Link href="/pacientes/novo">
             <Button size="sm" className="gap-1.5">
-              <Plus className="h-4 w-4" aria-hidden />
+              <Plus className="h-4 w-4" strokeWidth={1.75} aria-hidden />
               <span className="hidden sm:inline">Novo paciente</span>
               <span className="sm:hidden">Novo</span>
             </Button>
           </Link>
         </div>
-      </div>
-
-      <div className="flex items-center gap-1.5 border-t border-nutri-border/60 px-4 py-1.5 text-[11px] font-medium text-nutri-muted sm:px-6 lg:px-8">
-        <Sparkles className="h-3 w-3 text-nutri-ai" aria-hidden />
-        <span className="truncate">
-          Assistente clínico com IA e Tabela TACO integrados
-        </span>
       </div>
     </header>
   )

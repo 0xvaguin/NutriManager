@@ -19,14 +19,14 @@ export function CardHeader({ className, ...props }: CardProps) {
 export function CardTitle({ className, ...props }: HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h3
-      className={cn('text-base font-bold tracking-tight text-nutri-text', className)}
+      className={cn('text-base font-bold tracking-[-0.015em] text-nutri-text', className)}
       {...props}
     />
   )
 }
 
 export function CardDescription({ className, ...props }: HTMLAttributes<HTMLParagraphElement>) {
-  return <p className={cn('text-sm text-nutri-muted', className)} {...props} />
+  return <p className={cn('text-sm leading-relaxed text-nutri-muted', className)} {...props} />
 }
 
 export function CardContent({ className, ...props }: CardProps) {
@@ -36,7 +36,7 @@ export function CardContent({ className, ...props }: CardProps) {
 export function CardFooter({ className, ...props }: CardProps) {
   return (
     <div
-      className={cn('flex items-center gap-3 border-t border-nutri-border p-5 sm:px-6', className)}
+      className={cn('flex items-center gap-3 border-t border-nutri-border/80 p-5 sm:px-6', className)}
       {...props}
     />
   )

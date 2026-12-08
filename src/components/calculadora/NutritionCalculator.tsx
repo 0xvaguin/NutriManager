@@ -126,10 +126,10 @@ function MetricCard({
         <div className="flex items-start justify-between gap-2">
           <p className="nutri-label">{label}</p>
           <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-nutri-surface text-nutri-primary">
-            <Icon className="h-4 w-4" aria-hidden />
+            <Icon className="h-4 w-4" strokeWidth={1.75} aria-hidden />
           </span>
         </div>
-        <p className="mt-2 flex items-baseline gap-1 text-2xl font-extrabold tracking-tight tabular-nums text-nutri-text">
+        <p className="mt-2 flex items-baseline gap-1 text-2xl font-bold tracking-[-0.02em] tabular-nums text-nutri-text">
           {value}
           {unit ? (
             <span className="text-xs font-semibold text-nutri-muted">{unit}</span>
@@ -166,7 +166,7 @@ function MacroRow({
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <div className="flex items-baseline gap-2">
           <span className="text-sm font-semibold text-nutri-text">{nome}</span>
-          <span className="text-[11px] text-nutri-muted">{minimo}</span>
+          <span className="text-[11px] tabular-nums text-nutri-muted">{minimo}</span>
         </div>
         <div className="flex items-baseline gap-2 tabular-nums">
           <span className="text-sm font-bold text-nutri-text">
@@ -285,7 +285,7 @@ export function NutritionCalculator() {
   return (
     <div className="grid gap-5 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:items-start">
       {/* ================= FORMULÁRIO ================= */}
-      <Card className="lg:sticky lg:top-24">
+      <Card className="lg:sticky lg:top-20">
         <CardHeader className="flex-row items-start justify-between gap-3">
           <div>
             <CardTitle>Dados do paciente</CardTitle>
@@ -300,7 +300,7 @@ export function NutritionCalculator() {
             className="shrink-0 gap-1.5"
             title="Restaurar valores de exemplo"
           >
-            <RotateCcw className="h-3.5 w-3.5" aria-hidden />
+            <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden />
             Limpar
           </Button>
         </CardHeader>
@@ -318,6 +318,7 @@ export function NutritionCalculator() {
                 step={0.1}
                 value={peso}
                 onChange={(event) => setPeso(event.target.value)}
+                className="tabular-nums"
               />
             </div>
             <div className="space-y-1.5">
@@ -331,6 +332,7 @@ export function NutritionCalculator() {
                 step={0.1}
                 value={altura}
                 onChange={(event) => setAltura(event.target.value)}
+                className="tabular-nums"
               />
             </div>
           </div>
@@ -347,6 +349,7 @@ export function NutritionCalculator() {
                 step={1}
                 value={idade}
                 onChange={(event) => setIdade(event.target.value)}
+                className="tabular-nums"
               />
             </div>
             <div className="space-y-1.5">
@@ -361,9 +364,9 @@ export function NutritionCalculator() {
                     aria-pressed={sexo === valor}
                     onClick={() => setSexo(valor)}
                     className={cn(
-                      'h-11 rounded-control border text-sm font-semibold capitalize transition-colors',
+                      'h-11 rounded-control border text-sm font-semibold capitalize transition-[background-color,border-color,color,transform] duration-150 nutri-spring active:scale-[0.98]',
                       sexo === valor
-                        ? 'border-nutri-primary bg-nutri-primary text-white shadow-sm'
+                        ? 'border-nutri-primary bg-nutri-primary text-white shadow-xs'
                         : 'border-nutri-border bg-white text-nutri-muted hover:border-nutri-secondary hover:text-nutri-primary',
                     )}
                   >
@@ -439,6 +442,7 @@ export function NutritionCalculator() {
               placeholder="Automático pelo objetivo"
               value={ajuste}
               onChange={(event) => setAjuste(event.target.value)}
+              className="tabular-nums"
             />
             <p className="text-[11px] leading-snug text-nutri-muted">
               Deixe vazio para aplicar o ajuste padrão do objetivo e o piso
@@ -479,7 +483,7 @@ export function NutritionCalculator() {
                       step={1}
                       value={pctProteina}
                       onChange={(event) => setPctProteina(event.target.value)}
-                      className="h-10 px-2.5 text-center"
+                      className="h-10 px-2.5 text-center tabular-nums"
                     />
                   </div>
                   <div className="space-y-1">
@@ -496,7 +500,7 @@ export function NutritionCalculator() {
                       onChange={(event) =>
                         setPctCarboidrato(event.target.value)
                       }
-                      className="h-10 px-2.5 text-center"
+                      className="h-10 px-2.5 text-center tabular-nums"
                     />
                   </div>
                   <div className="space-y-1">
@@ -511,13 +515,13 @@ export function NutritionCalculator() {
                       step={1}
                       value={pctGordura}
                       onChange={(event) => setPctGordura(event.target.value)}
-                      className="h-10 px-2.5 text-center"
+                      className="h-10 px-2.5 text-center tabular-nums"
                     />
                   </div>
                 </div>
                 <p
                   className={cn(
-                    'text-[11px] font-medium',
+                    'text-[11px] font-medium tabular-nums',
                     percentualValido ? 'text-nutri-success' : 'text-nutri-alert',
                   )}
                 >
@@ -636,7 +640,7 @@ export function NutritionCalculator() {
 
                   <p className="rounded-lg bg-nutri-bg/70 px-3 py-2 text-[11px] leading-snug text-nutri-muted">
                     Diferença entre as fórmulas:{' '}
-                    <strong className="font-semibold text-nutri-text">
+                    <strong className="font-semibold tabular-nums text-nutri-text">
                       {formatKcal(
                         Math.abs(resultado.tmb_mifflin - resultado.tmb_harris),
                       )}
@@ -683,7 +687,7 @@ export function NutritionCalculator() {
                     <span className="text-sm font-semibold text-nutri-text">
                       Meta calórica diária
                     </span>
-                    <span className="text-lg font-extrabold tabular-nums text-nutri-primary">
+                    <span className="text-lg font-bold tracking-[-0.02em] tabular-nums text-nutri-primary">
                       {formatKcal(resultado.meta_calorica_kcal)}
                     </span>
                   </div>
@@ -704,9 +708,10 @@ export function NutritionCalculator() {
                   </div>
 
                   {resultado.piso_calorico_aplicado ? (
-                    <p className="flex items-start gap-1.5 rounded-lg bg-[#fef3c7]/70 px-3 py-2 text-[11px] leading-snug text-[#92400e]">
+                    <p className="flex items-start gap-1.5 rounded-lg bg-[#fef3c7]/70 px-3 py-2 text-[11px] leading-snug tabular-nums text-[#92400e]">
                       <Info
                         className="mt-0.5 h-3.5 w-3.5 shrink-0"
+                        strokeWidth={1.75}
                         aria-hidden
                       />
                       O ajuste do objetivo levaria a meta abaixo do piso clínico
@@ -715,8 +720,8 @@ export function NutritionCalculator() {
                     </p>
                   ) : null}
 
-                  <p className="flex items-start gap-1.5 rounded-lg bg-nutri-surface/70 px-3 py-2 text-[11px] leading-snug text-nutri-muted">
-                    <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-nutri-primary" aria-hidden />
+                  <p className="flex items-start gap-1.5 rounded-lg bg-nutri-surface/70 px-3 py-2 text-[11px] leading-snug tabular-nums text-nutri-muted">
+                    <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-nutri-primary" strokeWidth={1.75} aria-hidden />
                     Fatores de Atwater: proteína {ATWATER.proteina} kcal/g,
                     carboidrato {ATWATER.carboidrato} kcal/g e gordura{' '}
                     {ATWATER.gordura} kcal/g.
@@ -730,13 +735,13 @@ export function NutritionCalculator() {
               <CardHeader className="flex-row items-start justify-between gap-3">
                 <div>
                   <CardTitle>Macronutrientes e metas diárias</CardTitle>
-                  <p className="mt-1 text-sm text-nutri-muted">
+                  <p className="mt-1 text-sm tabular-nums text-nutri-muted">
                     Distribuição calculada para{' '}
                     {formatKcal(resultado.meta_calorica_kcal)}.
                   </p>
                 </div>
                 <Badge tone="primary">
-                  <Sparkles className="h-3 w-3" aria-hidden />
+                  <Sparkles className="h-3 w-3" strokeWidth={1.75} aria-hidden />
                   {resultado.metodo_macros === 'percentual'
                     ? 'Percentual'
                     : 'g/kg'}
@@ -777,7 +782,7 @@ export function NutritionCalculator() {
                 <div className="grid gap-3 sm:grid-cols-3">
                   <div className="flex items-center gap-3 rounded-xl border border-nutri-border bg-nutri-bg/60 px-3.5 py-3">
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-nutri-secondary">
-                      <Wheat className="h-4 w-4" aria-hidden />
+                      <Wheat className="h-4 w-4" strokeWidth={1.75} aria-hidden />
                     </span>
                     <div>
                       <p className="text-[11px] font-semibold uppercase tracking-wide text-nutri-muted">
@@ -790,7 +795,7 @@ export function NutritionCalculator() {
                   </div>
                   <div className="flex items-center gap-3 rounded-xl border border-nutri-border bg-nutri-bg/60 px-3.5 py-3">
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-[#0ea5e9]">
-                      <Droplets className="h-4 w-4" aria-hidden />
+                      <Droplets className="h-4 w-4" strokeWidth={1.75} aria-hidden />
                     </span>
                     <div>
                       <p className="text-[11px] font-semibold uppercase tracking-wide text-nutri-muted">
@@ -803,7 +808,7 @@ export function NutritionCalculator() {
                   </div>
                   <div className="flex items-center gap-3 rounded-xl border border-nutri-border bg-nutri-bg/60 px-3.5 py-3">
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-nutri-primary">
-                      <Calculator className="h-4 w-4" aria-hidden />
+                      <Calculator className="h-4 w-4" strokeWidth={1.75} aria-hidden />
                     </span>
                     <div>
                       <p className="text-[11px] font-semibold uppercase tracking-wide text-nutri-muted">
@@ -820,7 +825,7 @@ export function NutritionCalculator() {
                   </div>
                 </div>
 
-                <p className="text-[11px] leading-snug text-nutri-muted">
+                <p className="text-[11px] leading-snug tabular-nums text-nutri-muted">
                   Fibras: 14 g por 1.000 kcal (mínimo de 25 g/dia). Hidratação:
                   35 ml/kg, arredondada de 50 em 50 ml.
                 </p>
@@ -831,7 +836,7 @@ export function NutritionCalculator() {
           <Card>
             <CardContent className="flex flex-col items-center justify-center gap-3 px-6 py-20 text-center">
               <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-nutri-surface text-nutri-primary">
-                <Calculator className="h-7 w-7" aria-hidden />
+                <Calculator className="h-7 w-7" strokeWidth={1.75} aria-hidden />
               </span>
               <div>
                 <p className="text-sm font-semibold text-nutri-text">

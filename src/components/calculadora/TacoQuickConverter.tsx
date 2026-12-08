@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Select } from '@/components/ui/select'
+import { Skeleton } from '@/components/ui/skeleton'
 import { calcularItemTaco } from '@/lib/nutrition/calculations'
 import { cn, formatInteger, formatNumber } from '@/lib/utils'
 import type { TacoFood } from '@/types/nutrition'
@@ -112,6 +113,7 @@ export function TacoQuickConverter() {
             <div className="relative">
               <Search
                 className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-nutri-muted"
+                strokeWidth={1.75}
                 aria-hidden
               />
               <Input
@@ -138,9 +140,20 @@ export function TacoQuickConverter() {
 
           <div className="max-h-64 space-y-1 overflow-y-auto rounded-xl border border-nutri-border bg-nutri-bg/40 p-1.5 scrollbar-thin">
             {loading ? (
-              <p className="px-3 py-6 text-center text-xs text-nutri-muted">
-                Carregando alimentos...
-              </p>
+              <div className="space-y-1.5 p-1" aria-busy="true" aria-label="Carregando alimentos">
+                {Array.from({ length: 5 }).map((_, index) => (
+                  <div
+                    key={index}
+                    className="flex items-center justify-between gap-3 rounded-lg px-2.5 py-2"
+                  >
+                    <div className="min-w-0 flex-1 space-y-1.5">
+                      <Skeleton className="h-3.5 w-3/4" />
+                      <Skeleton className="h-2.5 w-1/3" />
+                    </div>
+                    <Skeleton className="h-3.5 w-14 shrink-0" />
+                  </div>
+                ))}
+              </div>
             ) : erro ? (
               <p className="px-3 py-6 text-center text-xs text-nutri-error">
                 {erro}
@@ -160,7 +173,7 @@ export function TacoQuickConverter() {
                     onClick={() => setSelecionado(food)}
                     aria-pressed={ativo}
                     className={cn(
-                      'flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left transition-colors',
+                      'flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left transition-[background-color,color,transform] duration-150 nutri-spring active:scale-[0.99]',
                       ativo
                         ? 'bg-nutri-primary text-white'
                         : 'hover:bg-white hover:text-nutri-primary',
@@ -188,7 +201,7 @@ export function TacoQuickConverter() {
             )}
           </div>
 
-          <p className="text-[11px] leading-snug text-nutri-muted">
+          <p className="text-[11px] leading-snug tabular-nums text-nutri-muted">
             Valores de referência por 100 g. A busca usa a API externa quando
             configurada e o catálogo curado TACO 4ª ed. como fallback.
           </p>
@@ -203,7 +216,7 @@ export function TacoQuickConverter() {
                 <p className="mt-1 text-sm font-bold text-nutri-text">
                   {selecionado.nome}
                 </p>
-                <p className="text-[11px] text-nutri-muted">
+                <p className="text-[11px] tabular-nums text-nutri-muted">
                   {selecionado.categoria} · por 100 g
                 </p>
               </div>
@@ -219,7 +232,7 @@ export function TacoQuickConverter() {
                     step={5}
                     value={quantidade}
                     onChange={(event) => setQuantidade(event.target.value)}
-                    className="max-w-32"
+                    className="max-w-32 tabular-nums"
                   />
                   {medidaRapida ? (
                     <button
@@ -227,7 +240,7 @@ export function TacoQuickConverter() {
                       onClick={() =>
                         setQuantidade(String(selecionado.gramas_medida_padrao))
                       }
-                      className="rounded-control border border-nutri-border bg-white px-3 text-xs font-semibold text-nutri-primary transition-colors hover:border-nutri-secondary"
+                      className="rounded-control border border-nutri-border bg-white px-3 text-xs font-semibold tabular-nums text-nutri-primary transition-[border-color,background-color,transform] duration-150 nutri-spring hover:border-nutri-secondary active:scale-[0.99]"
                     >
                       1 {medidaRapida}
                     </button>
@@ -281,7 +294,7 @@ export function TacoQuickConverter() {
           ) : (
             <div className="flex h-full min-h-40 flex-col items-center justify-center gap-2 text-center">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-nutri-primary">
-                <UtensilsCrossed className="h-5 w-5" aria-hidden />
+                <UtensilsCrossed className="h-5 w-5" strokeWidth={1.75} aria-hidden />
               </span>
               <p className="text-sm font-semibold text-nutri-text">
                 Selecione um alimento

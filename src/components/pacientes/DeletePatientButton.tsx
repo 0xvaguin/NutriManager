@@ -54,16 +54,20 @@ export function DeletePatientButton({
         onClick={() => setConfirmando(true)}
         className="text-nutri-error hover:border-nutri-error hover:text-nutri-error"
       >
-        <Trash2 className="h-4 w-4" aria-hidden />
+        <Trash2 className="h-4 w-4" strokeWidth={1.75} aria-hidden />
         Excluir
       </Button>
     )
   }
 
   return (
-    <div className="w-full rounded-xl border border-nutri-error/25 bg-nutri-error/8 p-3 text-left">
+    <div className="w-full rounded-xl border border-nutri-error/30 bg-[#fef2f2] p-3 text-left">
       <p className="flex items-start gap-1.5 text-xs leading-relaxed text-nutri-error">
-        <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
+        <AlertTriangle
+          className="mt-0.5 h-3.5 w-3.5 shrink-0"
+          strokeWidth={1.75}
+          aria-hidden
+        />
         Excluir <strong>{pacienteNome}</strong>? Avaliações e planos também
         serão removidos. Esta ação não pode ser desfeita.
       </p>
@@ -74,7 +78,11 @@ export function DeletePatientButton({
         <Button variant="danger" size="sm" onClick={excluir} disabled={loading}>
           {loading ? (
             <>
-              <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />
+              <Loader2
+                className="h-3.5 w-3.5 animate-spin"
+                strokeWidth={1.75}
+                aria-hidden
+              />
               Excluindo...
             </>
           ) : (

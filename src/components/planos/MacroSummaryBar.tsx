@@ -84,7 +84,7 @@ export function MacroSummaryBar({ totais, metas }: MacroSummaryBarProps) {
 
   return (
     <div
-      className="sticky top-[92px] z-20 rounded-card border border-nutri-border bg-white/95 p-3.5 shadow-card backdrop-blur-md sm:p-4"
+      className="nutri-glass-bar sticky top-[68px] z-20 rounded-card border border-nutri-border/90 p-3.5 sm:p-4"
       aria-label="Resumo de aderência nutricional"
     >
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
@@ -96,7 +96,7 @@ export function MacroSummaryBar({ totais, metas }: MacroSummaryBarProps) {
           return (
             <div
               key={item.key}
-              className="rounded-xl border border-nutri-border/80 bg-nutri-bg/50 px-3 py-2"
+              className="rounded-xl border border-nutri-border/80 bg-nutri-bg/60 px-3 py-2"
             >
               <div className="flex items-center justify-between gap-1.5">
                 <span className="text-[11px] font-bold tracking-wide text-nutri-muted uppercase">
@@ -113,7 +113,7 @@ export function MacroSummaryBar({ totais, metas }: MacroSummaryBarProps) {
                 </span>
               </div>
 
-              <p className="mt-1 text-xs font-extrabold tabular-nums text-nutri-text sm:text-sm">
+              <p className="mt-1 text-xs font-bold tabular-nums text-nutri-text sm:text-sm">
                 {item.format(aderencia.atual)}
                 <span className="font-normal text-nutri-muted">
                   {' '}
@@ -124,7 +124,7 @@ export function MacroSummaryBar({ totais, metas }: MacroSummaryBarProps) {
               <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-nutri-border/80">
                 <div
                   className={cn(
-                    'h-full rounded-full transition-all duration-200',
+                    'h-full rounded-full transition-all duration-200 nutri-spring',
                     style.bar,
                   )}
                   style={{ width: `${largura}%` }}

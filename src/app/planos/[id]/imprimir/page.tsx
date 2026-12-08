@@ -100,15 +100,15 @@ export default async function ImprimirPlanoPage({
               <p className="text-xs font-semibold tracking-wider text-white/80 uppercase">
                 {perfil.instagram}
               </p>
-              <h1 className="mt-1 text-2xl font-extrabold tracking-tight">
+              <h1 className="mt-1 text-2xl font-bold tracking-[-0.02em]">
                 {perfil.nome_completo}
               </h1>
-              <p className="mt-0.5 text-sm text-white/90">
+              <p className="mt-0.5 text-sm tabular-nums text-white/90">
                 {perfil.especialidade} · {perfil.crn}
               </p>
             </div>
 
-            <div className="text-left text-xs text-white/85 sm:text-right">
+            <div className="text-left text-xs tabular-nums text-white/85 sm:text-right">
               <p className="font-semibold text-white">Plano Alimentar</p>
               <p className="mt-0.5">Emitido em {dataEmissao}</p>
             </div>
@@ -139,7 +139,7 @@ export default async function ImprimirPlanoPage({
                 <p className="text-[11px] font-semibold tracking-wide text-nutri-muted uppercase">
                   Período
                 </p>
-                <p className="mt-0.5 text-sm font-semibold text-nutri-text">
+                <p className="mt-0.5 text-sm font-semibold tabular-nums text-nutri-text">
                   {plano.data_inicio ? formatDate(plano.data_inicio) : '—'}
                   {plano.data_fim ? ` até ${formatDate(plano.data_fim)}` : ''}
                 </p>
@@ -259,7 +259,7 @@ export default async function ImprimirPlanoPage({
                                   {substituicoes.length > 0 && (
                                     <div className="mt-1 space-y-0.5 text-[11px] text-nutri-muted">
                                       {substituicoes.map((sub, idx) => (
-                                        <p key={`${item.id}-sub-${idx}`}>
+                                        <p key={`${item.id}-sub-${idx}`} className="tabular-nums">
                                           <span className="font-semibold text-nutri-primary">
                                             Opção de troca:
                                           </span>{' '}
