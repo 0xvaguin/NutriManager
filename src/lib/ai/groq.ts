@@ -168,7 +168,8 @@ async function chamarGroqJson<T>(
     const completion = await client.chat.completions.create({
       model,
       temperature: 0.35,
-      response_format: { type: 'json_object' },
+      max_completion_tokens: 3072,
+      reasoning_effort: 'low',
       messages: [
         { role: 'system', content: systemPrompt },
         { role: 'user', content: userPrompt },
@@ -181,13 +182,17 @@ async function chamarGroqJson<T>(
     throw new GroqApiError(`Falha na comunicação com a Groq AI: ${detail}`)
   }
 
-  if (!content) {
-    throw new GroqApiError('A Groq AI retornou uma resposta vazia.')
+  const trimmed = content?.trim() ?? ''
+  const start = trimmed.indexOf('{')
+  const end = trimmed.lastIndexOf('}')
+
+  if (start === -1 || end === -1 || end <= start) {
+    throw new GroqApiError('A Groq AI retornou uma resposta sem JSON válido.')
   }
 
   let parsedJson: unknown
   try {
-    parsedJson = JSON.parse(content)
+    parsedJson = JSON.parse(trimmed.slice(start, end + 1))
   } catch {
     throw new GroqApiError('A Groq AI retornou um JSON malformado.')
   }
